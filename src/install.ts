@@ -1,3 +1,5 @@
+import { appPath } from './paths';
+
 type InstallEvent = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
 export function setupInstall() {
   let deferred: InstallEvent | null = null;
@@ -18,6 +20,6 @@ export function setupInstall() {
   });
   window.addEventListener('appinstalled', () => { if (button) button.hidden = true; deferred = null; });
   if (import.meta.env.PROD && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+    window.addEventListener('load', () => { void navigator.serviceWorker.register(appPath('sw.js')).catch(() => {}); });
   }
 }

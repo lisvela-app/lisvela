@@ -1,7 +1,6 @@
 <p align="center"><img src="docs/assets/cover.svg" alt="Lisvela — Move your lists. Share them at home." width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/Enard52/lisvela/actions/workflows/ci.yml"><img src="https://github.com/Enard52/lisvela/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b7167" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/TypeScript-web%20%26%20Windows-3178c6" alt="TypeScript web and Windows">
 </p>
@@ -12,13 +11,13 @@ Lisvela is an open-source task workspace for people looking for a home for their
 
 [Setup guide](SETUP.md) · [Architecture](docs/architecture.md) · [Release checklist](docs/release-checklist.md)
 
-**[Try the interactive showcase](https://enard52.github.io/lisvela/)** · No account required
+**[Open Lisvela beta](https://lisvela-app.github.io/lisvela/product/)** · [Interactive showcase](https://lisvela-app.github.io/lisvela/)
 
 ## Workspace preview
 
-[![Lisvela workspace showing a shopping list and tasks](public/brand/hero-app.png)](https://enard52.github.io/lisvela/video.html)
+[![Lisvela workspace showing a shopping list and tasks](public/brand/hero-app.png)](showcase/video.html)
 
-[▶ Watch the narrated demo](https://enard52.github.io/lisvela/video.html) · [Try the interactive showcase](https://enard52.github.io/lisvela/)
+[▶ Watch the narrated demo](showcase/video.html) · [Try the interactive showcase](showcase/index.html)
 
 ## Why Lisvela?
 
@@ -61,12 +60,12 @@ On Windows, build an installer with `npm run package:windows`. The installer is 
 
 Bug reports, accessibility improvements and import compatibility reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [security guidance](SECURITY.md).
 
-## Publish the showcase
+## Publish the web beta
 
-In a public fork or repository, set Settings → Pages → Source to GitHub Actions, then run the **Publish interactive showcase** workflow. It publishes only the static sample demo in `showcase/`. The hosted demo has no OAuth, cloud storage or real sharing. See [the free release guide](docs/github-release.md).
+Set Settings → Pages → Source to GitHub Actions, configure the deployment values described in [the deployment guide](docs/deployment.md), then run **Publish Lisvela and showcase**. The workflow publishes the sample at the repository root and the application under `product/`.
 
 ## Project status
 
-The local app and automated checks are available. A public hosted instance and signed Windows installer are not available yet. Microsoft and Google are independent of Lisvela.
+The hosted beta and an unsigned Windows x64 preview are available. Review the [release checklist](docs/release-checklist.md) for remaining verification and limitations. Microsoft and Google are independent of Lisvela.
 
 See [CHANGELOG.md](CHANGELOG.md) for changes and [DEVELOPMENT.md](DEVELOPMENT.md) for development status.

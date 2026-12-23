@@ -1,8 +1,8 @@
 # Free GitHub release plan
 
-The public repository and browser-only showcase are available at [GitHub](https://github.com/Enard52/lisvela) and [GitHub Pages](https://enard52.github.io/lisvela/).
+The repository can publish the browser showcase and application through GitHub Pages. See the [deployment guide](deployment.md).
 
-Standard GitHub-hosted runners are free for public repositories. The Pages workflow publishes only `showcase/` and is started manually. Do not use paid runners without approval.
+Standard GitHub-hosted runners are free for public repositories. The Pages workflow publishes the showcase and application and is started manually. Do not use paid runners without approval.
 
 - Keep the README, screenshot and demo video current.
 - Use GitHub Issues for feedback and record interest and star counts with dates. Popularity is not guaranteed.

@@ -10,7 +10,7 @@
 
 ## Verification
 
-Run `npm run verify` for local checks. The live showcase is at https://enard52.github.io/lisvela/. The public repository is https://github.com/Enard52/lisvela.
+Run `npm run verify` for local checks. The showcase source is in [showcase](showcase/index.html). Run the publishing workflow to deploy it.
 
 The local database tests cover access rules, invitations and version checks. A previous live RLS test is documented in [the report](docs/rls-test.md). Real provider sign-in and device testing remain separate checks.
 

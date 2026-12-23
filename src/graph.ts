@@ -1,6 +1,7 @@
 import { PublicClientApplication, type AccountInfo } from '@azure/msal-browser';
 import { mapLimit } from './concurrency';
 import { graphDateTimeToUtc, normalizeDue } from './graph-time';
+import { appUrl } from './paths';
 
 const clientId = import.meta.env.VITE_MICROSOFT_CLIENT_ID as string | undefined;
 const scopes = ['Tasks.Read'];
@@ -19,7 +20,7 @@ async function msal() {
       auth: {
         clientId,
         authority: 'https://login.microsoftonline.com/consumers',
-        redirectUri: window.location.origin + '/auth.html',
+        redirectUri: appUrl('auth.html'),
         navigateToLoginRequestUrl: false,
       },
       cache: { cacheLocation: 'sessionStorage' },

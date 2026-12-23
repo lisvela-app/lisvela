@@ -1,5 +1,6 @@
 const CACHE = 'lisvela-shell-__VERSION__';
 const ASSETS = /*__PRECACHE__*/ [];
+const scope = new URL(self.registration.scope).pathname;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -11,10 +12,11 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
-    if (!['/', '/index.html', '/app.html', '/privacy.html'].includes(url.pathname)) return;
+    const pages = ['', 'index.html', 'app.html', 'privacy.html'].map(page => scope + page);
+    if (!pages.includes(url.pathname)) return;
     event.respondWith(fetch(request).catch(async () => {
       const cache = await caches.open(CACHE);
-      const page = ['/app.html', '/privacy.html'].includes(url.pathname) ? url.pathname : '/index.html';
+      const page = [scope + 'app.html', scope + 'privacy.html'].includes(url.pathname) ? url.pathname : scope + 'index.html';
       return (await cache.match(page)) || Response.error();
     }));
     return;

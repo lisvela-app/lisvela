@@ -1,4 +1,5 @@
 import { icon } from './icons';
+import { appUrl } from './paths';
 
 type InstallPrompt = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
 type Device = 'ios' | 'android';
@@ -68,7 +69,7 @@ export function setupInstallGuide() {
     install.hidden = true;
   });
   guide.querySelector('#copy-install-link')!.addEventListener('click', async () => {
-    const url = location.origin + '/';
+    const url = appUrl();
     try { await navigator.clipboard.writeText(url); status.textContent = 'Site link copied.'; }
     catch {
       const label = guide.querySelector<HTMLElement>('#manual-install-link')!;

@@ -1,4 +1,4 @@
-name: Publish interactive showcase
+name: Publish Lisvela and showcase
 
 on:
   workflow_dispatch:
@@ -18,9 +18,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Resolve publication address
+        id: identity
+        shell: bash
+        run: echo "site=https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_OUTPUT"
+      - name: Build hosted application
+        env:
+          LISVELA_BASE_PATH: /${{ github.event.repository.name }}/product/
+          VITE_PUBLIC_SITE_URL: ${{ steps.identity.outputs.site }}product/
+          VITE_SUPPORT_URL: ${{ github.server_url }}/${{ github.repository }}/issues
+          VITE_DATA_CONTROLLER: Lisvela project maintainer
+          VITE_GITHUB_URL: ${{ github.server_url }}/${{ github.repository }}
+          VITE_AUTH_PROVIDERS: google,azure
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_MICROSOFT_CLIENT_ID: ${{ secrets.VITE_MICROSOFT_CLIENT_ID }}
+        run: |
+          npm run check:release
+          npm run build
+          mkdir -p publish/product
+          cp -R showcase/. publish/
+          sed -i "s|__LISVELA_REPOSITORY__|${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}|g" publish/index.html
+          cp -R dist/. publish/product/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: showcase
+          path: publish
   deploy:
     needs: build
     environment:

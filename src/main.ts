@@ -3,6 +3,7 @@ import { readToDo } from './graph';
 import { dueView, type GraphDateTime } from './graph-time';
 import { setupInstall } from './install';
 import { icon } from './icons';
+import { appPath, appUrl } from './paths';
 import './style.css';
 import './provider.css';
 import './workspace.css';
@@ -22,8 +23,8 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 root.innerHTML = `
 <header class="app-header">
-  <a class="app-brand" href="/"><img src="/brand/icon.svg" alt="">lisvela</a>
-  <div class="header-actions"><button id="install" type="button" hidden>Install app</button><a href="/" class="site-back">Website ${icon('arrow')}</a>
+  <a class="app-brand" href="${appPath()}"><img src="${appPath('brand/icon.svg')}" alt="">lisvela</a>
+  <div class="header-actions"><button id="install" type="button" hidden>Install app</button><a href="${appPath()}" class="site-back">Website ${icon('arrow')}</a>
     <div class="account-bar" hidden><details class="account-menu"><summary><span class="account-avatar" aria-hidden="true"></span><span>Account</span></summary>
       <div class="account-dropdown"><span class="app-kicker">YOUR ACCOUNT</span><span id="identity"></span><button id="enable-notifications" hidden>Enable notifications</button><button id="logout">Sign out</button></div>
     </details></div>
@@ -31,9 +32,9 @@ root.innerHTML = `
 </header>
 <p id="offline" class="offline" role="status" hidden>You are offline. Reconnect to make changes.</p>
 <p id="notice" role="status" aria-live="polite"></p>
-<section id="setup" hidden><h2>Setup required</h2><p>Add your Supabase and Microsoft application settings to .env. See the README for details. <a id="demo-link" href="/demo.html">Open sample demo</a>.</p></section>
+<section id="setup" hidden><h2>Setup required</h2><p>Add your Supabase and Microsoft application settings to .env. See the README for details. <a id="demo-link" href="${appPath('demo.html')}">Open sample demo</a>.</p></section>
 <section id="login" hidden>
-  <div class="login-story"><img src="/brand/icon.svg" alt=""><div class="login-story-kicker">LISVELA</div>
+  <div class="login-story"><img src="${appPath('brand/icon.svg')}" alt=""><div class="login-story-kicker">LISVELA</div>
     <h2>Your lists, together.<br>Everyone in sync.</h2>
     <p>Move your To Do lists and manage everyday tasks with your household.</p>
     <div class="login-story-detail">${icon('users')} <span>Shared household lists</span></div>
@@ -42,7 +43,7 @@ root.innerHTML = `
   <div class="app-kicker">YOUR ACCOUNT</div>
   <h1>Continue to Lisvela</h1>
   <p>Sign in with your account or create a new one.</p>
-  <p><a href="/privacy.html">Read privacy information</a></p>
+  <p><a href="${appPath('privacy.html')}">Read privacy information</a></p>
   <div id="provider-buttons">
     <button type="button" data-provider="google"><span class="provider-mark google" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.56c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.65l-3.56-2.77c-.98.66-2.23 1.05-3.72 1.05-2.86 0-5.29-1.93-6.16-4.53H2.16v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.16a11 11 0 0 0 0 9.88l3.68-2.84z"/><path fill="#EA4335" d="M12 5.37c2.16 0 4.09.74 5.62 2.19l2.8-2.8C17.45 2 14.97 1 12 1a11 11 0 0 0-9.84 6.06L5.84 9.9c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span> Continue with Google</button>
     <button type="button" data-provider="azure"><span class="provider-mark microsoft" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg></span> Continue with Microsoft</button>
@@ -293,7 +294,7 @@ if (!url || !key) {
         localStorage.setItem(key, '1');
         notice('Reminder · ' + task.title);
         if ('Notification' in window && Notification.permission === 'granted') {
-          try { new Notification('Lisvela reminder', { body: task.title, icon: '/brand/icon-192.png' }); }
+          try { new Notification('Lisvela reminder', { body: task.title, icon: appPath('brand/icon-192.png') }); }
           catch { /* In-app reminder remains available on devices without desktop notifications. */ }
         }
       }
@@ -521,7 +522,7 @@ if (!url || !key) {
       const desktop = !!window.lisvelaDesktop;
       const { data, error } = await db.auth.signInWithOAuth({
         provider, options: {
-          redirectTo: desktop ? location.origin + '/oauth-callback' : location.origin + '/app.html' + (loginTest ? '?login_test=1' : ''),
+          redirectTo: desktop ? location.origin + '/oauth-callback' : appUrl('app.html') + (loginTest ? '?login_test=1' : ''),
           scopes: provider === 'azure' ? 'email' : undefined,
           skipBrowserRedirect: desktop,
         },
@@ -633,12 +634,13 @@ if (!url || !key) {
     if (!selected) return;
     const configuredSite = import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined;
     if (window.lisvelaDesktop && !configuredSite) throw new Error('Configure a public Lisvela web address to create invitations.');
-    const site = new URL(configuredSite || location.origin);
+    const site = new URL(configuredSite || appUrl());
     if (site.protocol !== 'https:' && site.hostname !== 'localhost') throw new Error('Invitation URLs must use HTTPS.');
     const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, '0')).join('');
     const { error } = await db.rpc('create_invite', { p_list: selected, p_token: token });
     if (error) throw error;
-    el<HTMLInputElement>('invite-link').value = site.origin + '/app.html#invite=' + token;
+    if (!site.pathname.endsWith('/')) site.pathname += '/';
+    el<HTMLInputElement>('invite-link').value = new URL('app.html', site).href + '#invite=' + token;
     el('invite-link-label').hidden = false;
     el('share-invite').hidden = false;
     el<HTMLInputElement>('invite-link').select();

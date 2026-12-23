@@ -4,6 +4,7 @@ import { demoServer } from './scripts/demo-server.mjs';
 import { downloadServer } from './scripts/download-server.mjs';
 
 export default defineConfig({
+  base: process.env.LISVELA_BASE_PATH || '/',
   plugins: [demoServer(), downloadServer()],
   build: {
     rollupOptions: {

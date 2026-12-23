@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 
-process.env.VITE_GITHUB_URL = 'https://github.com/Enard52/lisvela';
+process.env.VITE_GITHUB_URL = 'https://github.com/example/lisvela';
 
 const executablePath = process.env.LISVELA_TEST_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -38,9 +38,9 @@ try {
     await page.getByText('The Windows installer has not been published yet.').waitFor();
     assert.equal(await page.locator('#windows-download').isVisible(), false);
   }
-  assert.equal(await page.getByRole('link', { name: 'Use in browser' }).getAttribute('href'), '/app.html');
+  assert.equal(new URL(await page.getByRole('link', { name: 'Use in browser' }).getAttribute('href'), origin).pathname, '/app.html');
   await page.locator('#open-source-link').waitFor();
-  assert.equal(await page.locator('#open-source-link').getAttribute('href'), 'https://github.com/Enard52/lisvela');
+  assert.equal(await page.locator('#open-source-link').getAttribute('href'), 'https://github.com/example/lisvela');
   await page.locator('footer').getByText('Move your lists. Share them at home.').waitFor();
   await page.getByRole('button', { name: 'Add to home screen' }).click();
   await page.getByRole('dialog', { name: 'Add to home screen' }).waitFor();
