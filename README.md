@@ -16,9 +16,9 @@ Lisvela is an open-source task workspace for people looking for a home for their
 
 ## Workspace preview
 
-![Lisvela workspace showing a shopping list and tasks](public/brand/hero-app.png)
+[![Lisvela workspace showing a shopping list and tasks](public/brand/hero-app.png)](https://enard52.github.io/lisvela/video.html)
 
-[▶ Watch the captioned demo video](docs/assets/lisvela-demo.webm) · [Try the interactive showcase](https://enard52.github.io/lisvela/)
+[▶ Watch the narrated demo](https://enard52.github.io/lisvela/video.html) · [Try the interactive showcase](https://enard52.github.io/lisvela/)
 
 ## Why Lisvela?
 

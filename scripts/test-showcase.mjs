@@ -33,5 +33,13 @@ try {
   await owner.getByRole('button', { name: 'Reset demo' }).click();
   await owner.getByRole('button', { name: 'Import sample list' }).waitFor();
   assert.equal(await owner.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  console.log('Showcase, sharing simulation and mobile layout verified.');
+  await owner.getByRole('link', { name: 'Watch demo' }).click();
+  const video = owner.locator('video');
+  await video.waitFor();
+  await owner.waitForFunction(() => document.querySelector('video')?.readyState >= 2);
+  await video.evaluate(async element => { element.muted = true; await element.play(); });
+  await owner.waitForFunction(() => document.querySelector('video')?.currentTime > 0.3);
+  assert.equal(await video.evaluate(element => element.error === null && element.videoWidth > 0), true);
+  await video.evaluate(element => element.pause());
+  console.log('Showcase, sharing simulation, mobile layout and video playback verified.');
 } finally { await browser?.close(); await server?.close(); }

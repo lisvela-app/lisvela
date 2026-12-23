@@ -1,12 +1,16 @@
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const executablePath = process.env.LISVELA_TEST_BROWSER || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ].find(existsSync);
 if (!executablePath) throw new Error('Set LISVELA_TEST_BROWSER to Chrome or Edge.');
+const dir = mkdtempSync(join(tmpdir(), 'lisvela-video-'));
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 let browser;
 try {
@@ -15,76 +19,45 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 760 } });
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/showcase/');
   const scenes = [];
-  async function capture(title, subtitle) {
-    await page.waitForTimeout(180);
-    scenes.push({ title, subtitle, image: (await page.screenshot()).toString('base64') });
-  }
-  await capture('Meet Lisvela', 'A shared workspace for household lists.');
-  await page.getByRole('button', { name: 'Import sample list' }).click();
-  await capture('Import a list', 'See sample To Do tasks and steps in one place.');
-  await page.getByRole('button', { name: 'Invite demo member' }).click();
-  await capture('Invite your household', 'Create an invitation for a shared list.');
-  await page.getByRole('button', { name: 'Accept invitation as Sam' }).click();
-  await page.getByRole('checkbox', { name: 'Get milk' }).check();
-  await capture('Work together', 'Switch accounts and update a shared task.');
-  await page.getByLabel('New task').fill('Pick up flowers');
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
-  await capture('Keep the list current', 'Add tasks and track completion as you go.');
-  const videoPage = await browser.newPage();
-  const encoded = await videoPage.evaluate(async scenes => {
-    const images = await Promise.all(scenes.map(scene => new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = reject;
-      image.src = 'data:image/png;base64,' + scene.image;
-    })));
-    const canvas = document.createElement('canvas');
-    canvas.width = 1280; canvas.height = 800;
-    const ctx = canvas.getContext('2d');
-    const stream = canvas.captureStream(24);
-    const mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
-      .find(type => MediaRecorder.isTypeSupported(type));
-    if (!mimeType) throw new Error('WebM recording is unavailable.');
-    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 2500000 });
-    const chunks = [];
-    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-    const finished = new Promise(resolve => { recorder.onstop = resolve; });
-    const duration = 3500;
-    let start;
-    function draw(now) {
-      start ??= now;
-      const elapsed = now - start;
-      const index = Math.min(Math.floor(elapsed / duration), scenes.length - 1);
-      const phase = (elapsed % duration) / duration;
-      ctx.fillStyle = '#123b34'; ctx.fillRect(0, 0, 1280, 800);
-      ctx.fillStyle = '#e4f0e7'; ctx.fillRect(40, 22, 1200, 680);
-      const scale = 680 / 760;
-      const width = 1200 * scale;
-      const zoom = 1 + Math.min(phase, 1) * 0.012;
-      ctx.save();
-      ctx.beginPath(); ctx.rect(40, 22, 1200, 680); ctx.clip();
-      ctx.drawImage(images[index], 40 + (1200 - width * zoom) / 2, 22, width * zoom, 680 * zoom);
-      ctx.restore();
-      ctx.fillStyle = '#ffffff'; ctx.font = '700 30px system-ui';
-      ctx.fillText(scenes[index].title, 48, 746);
-      ctx.fillStyle = '#c2e3d2'; ctx.font = '18px system-ui';
-      ctx.fillText(scenes[index].subtitle, 48, 777);
-      ctx.fillStyle = '#8ed3b6'; ctx.font = '600 16px system-ui';
-      ctx.fillText('LISVELA  /  ' + (index + 1) + ' OF ' + scenes.length, 1060, 753);
-      if (elapsed < duration * scenes.length) requestAnimationFrame(draw);
-      else recorder.stop();
+  async function scene(title, narration, target) {
+    if (target) {
+      await target.evaluate(element => element.scrollIntoView({ block: 'center' }));
     }
-    recorder.start();
-    requestAnimationFrame(draw);
-    await finished;
-    stream.getTracks().forEach(track => track.stop());
-    return await new Promise(resolve => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result.split(',')[1]);
-      reader.readAsDataURL(new Blob(chunks, { type: 'video/webm' }));
-    });
-  }, scenes);
-  mkdirSync('docs/assets', { recursive: true });
-  writeFileSync('docs/assets/lisvela-demo.webm', Buffer.from(encoded, 'base64'));
-  console.log('Saved docs/assets/lisvela-demo.webm');
-} finally { await browser?.close(); await server.close(); }
+    await page.waitForTimeout(250);
+    const box = target ? await target.boundingBox() : null;
+    const image = join(dir, scenes.length + '.png');
+    await page.screenshot({ path: image });
+    scenes.push({ title, narration, image, point: box && { x: box.x + box.width / 2, y: box.y + box.height / 2 } });
+  }
+  async function afterAction(action) {
+    await action();
+    await page.waitForTimeout(200);
+    const image = join(dir, scenes.length - 1 + '-after.png');
+    await page.screenshot({ path: image });
+    scenes.at(-1).after = image;
+  }
+  const button = name => page.getByRole('button', { name });
+  await scene('Meet Lisvela', 'Lisvela gives household lists a shared home. This walkthrough uses sample data in your browser.');
+  await scene('Import a list', 'Start with Import sample list. The preview brings in a shopping list with tasks and a step.', button('Import sample list'));
+  await afterAction(() => button('Import sample list').click());
+  await scene('Invite a household member', 'The imported list is ready to use. Select Invite demo member to prepare a shared invitation.', button('Invite demo member'));
+  await afterAction(() => button('Invite demo member').click());
+  await scene('Accept the invitation', 'Sam accepts the invitation here. The demo switches to Sam and opens the shared list.', button('Accept invitation as Sam'));
+  await afterAction(() => button('Accept invitation as Sam').click());
+  await scene('Update a shared task', 'Sam can now check off Get milk. Both demo accounts see the same list updates in this browser.', page.getByRole('checkbox', { name: 'Get milk' }));
+  await afterAction(() => page.getByRole('checkbox', { name: 'Get milk' }).check());
+  await scene('Add a task', 'Add another task with the form. The household can keep the list current as plans change.', page.getByLabel('New task'));
+  await page.getByLabel('New task').pressSequentially('Pick up flowers', { delay: 35 });
+  const typed = join(dir, scenes.length - 1 + '-typed.png');
+  await page.screenshot({ path: typed });
+  scenes.at(-1).typed = typed;
+  await afterAction(() => button('Add').click());
+  await scene('Explore the showcase', 'Try the interactive showcase from the project page. This preview simulates sharing without a Microsoft login or cloud sync.');
+  writeFileSync(join(dir, 'scenes.json'), JSON.stringify(scenes));
+  const result = spawnSync('python', ['scripts/render-showcase-video.py', dir], { stdio: 'inherit' });
+  if (result.status !== 0) throw new Error('Video rendering failed.');
+} finally {
+  await browser?.close();
+  await server.close();
+  rmSync(dir, { recursive: true, force: true });
+}
