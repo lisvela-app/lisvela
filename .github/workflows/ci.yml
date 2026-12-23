@@ -24,6 +24,5 @@ jobs:
       - run: npm run test:showcase
       - run: npm run test:desktop-auth
       - run: npm run build
-      - name: check:release (yayın değerleri .env'de yoksa bilgilendirir, engellemez)
-        continue-on-error: true
-        run: npm run check:release
+      - name: Public file audit
+        run: node scripts/audit-public.mjs

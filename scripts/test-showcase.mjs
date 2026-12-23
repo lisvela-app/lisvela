@@ -8,11 +8,12 @@ const executablePath = process.env.LISVELA_TEST_BROWSER || [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ].find(existsSync);
 if (!executablePath) throw new Error('LISVELA_TEST_BROWSER gerekli.');
-const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+const remote = process.env.LISVELA_SHOWCASE_URL;
+const server = remote ? null : await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 let browser;
 try {
-  await server.listen();
-  const url = `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
+  await server?.listen();
+  const url = remote || `http://127.0.0.1:${server.httpServer.address().port}/showcase/`;
   browser = await chromium.launch({ executablePath, headless: true });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const owner = await context.newPage();
@@ -35,4 +36,4 @@ try {
   await owner.getByRole('button', { name: 'Örnek listeyi aktar' }).waitFor();
   assert.equal(await owner.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   console.log('Tanıtım demosu, paylaşım simülasyonu, dil ve mobil görünüm doğrulandı.');
-} finally { await browser?.close(); await server.close(); }
+} finally { await browser?.close(); await server?.close(); }

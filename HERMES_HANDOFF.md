@@ -29,7 +29,8 @@ Kullanıcı Lisvela'yı Microsoft To Do listelerini taşıyan, aileyle paylaşı
 
 ### Son değişiklikler
 
-- GitHub sunumu için İngilizce README, Türkçe rehber, MIT lisansı, katkı ve sorun şablonları hazırlandı. Kullanıcının herkese açık MIT yayını onayı bekleniyor. GitHub CLI, Enard52 hesabıyla oturum açmış durumda; `Enard52/lisvela` henüz yok. Eski yerel Git geçmişindeki kişisel yolları yayımlamamak için temiz bir yayın geçmişi hazırlayın.
+- Kullanıcı MIT lisanslı herkese açık yayını onayladı. [GitHub deposu](https://github.com/Enard52/lisvela) ve [Pages demosu](https://enard52.github.io/lisvela/) yayımlandı. CI, Pages ve canlı demo tarayıcı testi geçti.
+- Yerel `main` dalı `origin/main` ile bağlı. Önceki geçmiş yalnızca yerel `backup/pre-github-publication` dalında korunuyor. Bu dalı yayımlamayın. Yayın öncesi dosya taraması `node scripts/audit-public.mjs` ile çalışır.
 - `showcase/` iki dilli, tarayıcı içi örnek demodur. GitHub Pages iş akışı yalnızca elle başlatılır. `npm run verify` tüm yerel testlerle birlikte demo testini de geçti. Gerçek bulut paylaşımı ve OAuth bu demoya dahil değildir.
 - Ücretsiz yayın adımları `docs/github-yayin.md` içinde. Bu oturumda GitHub’a dosya gönderilmedi ve ücretli hizmet açılmadı.
 - Ekran görüntüsündeki `redirect_uri_not_supported` hatası MSAL Node’un etkileşimli isteğine verilen `redirectUri` kaldırılarak düzeltildi. Ortak istek üretimi `desktop/microsoft-auth.cjs` içinde. MSAL kendi dinamik localhost dönüş adresini kullanır. Entra masaüstü kaydında `http://localhost` bulunmalı.

@@ -4,6 +4,7 @@ Bu dosya yapılan değişiklikleri içerir. Sonraki ajanın devam edeceği durum
 
 ## Henüz yayımlanmadı
 
+- GitHub deposu ve örnek verili Pages demosu yayımlandı. CI ve canlı demo tarayıcı testi geçti.
 - GitHub sunumu için İngilizce ana sayfa, Türkçe rehber, MIT lisansı, katkı rehberi ve sorun şablonları hazırlandı.
 - Hesap gerektirmeyen iki dilli tarayıcı demosu ve yalnızca elle başlatılan GitHub Pages yayın iş akışı eklendi. Demo gerçek bulut bağlantısı kullanmaz.
 - Tanıtım demosu mobil görünüm, dil ve paylaşım simülasyonu için otomatik test kapsamına alındı.
