@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b34">
+  <title>Lisvela · Interactive showcase</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./showcase.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="./icon.svg" alt=""><strong>lisvela</strong></div>
+    <button id="language" class="quiet" type="button">Türkçe</button>
+  </header>
+  <main>
+    <section class="intro">
+      <span class="eyebrow" data-i18n="eyebrow">INTERACTIVE SHOWCASE</span>
+      <h1 data-i18n="headline">Your lists, together at home.</h1>
+      <p data-i18n="intro">Explore a sample To Do import and share a list between two demo accounts. Everything stays in this browser.</p>
+    </section>
+    <section class="workspace" aria-label="Lisvela demo">
+      <div class="toolbar">
+        <div class="identity"><span class="avatar" id="avatar">A</span><div><small data-i18n="viewing">Viewing as</small><strong id="identity-name">Alex</strong></div></div>
+        <div class="actions"><button id="switch" class="quiet" data-i18n="switch">Switch account</button><button id="reset" class="quiet" data-i18n="reset">Reset demo</button></div>
+      </div>
+      <div class="workspace-body">
+        <aside><div class="eyebrow" data-i18n="workspace">WORKSPACE</div><h2 data-i18n="lists">Lists</h2><div id="lists"></div><button id="import" class="primary" data-i18n="import">Import sample list</button></aside>
+        <article>
+          <div class="eyebrow" data-i18n="selected">SELECTED LIST</div>
+          <h2 id="list-title"></h2>
+          <div id="list-content" hidden>
+            <div class="progress"><div><span data-i18n="progress">Progress</span><strong id="count"></strong></div><progress id="progress" max="100" value="0"></progress></div>
+            <div class="actions"><button id="invite" class="quiet" data-i18n="invite">Invite demo member</button></div>
+            <form id="task-form"><label for="task-input" data-i18n="newTask">New task</label><div class="input-row"><input id="task-input" maxlength="100" required><button class="primary" data-i18n="add">Add</button></div></form>
+            <div id="tasks"></div>
+          </div>
+          <p id="empty" data-i18n="empty">Import the sample list to get started.</p>
+        </article>
+      </div>
+      <div class="statusbar"><p id="status" role="status" aria-live="polite"></p><button id="accept" class="primary" hidden data-i18n="accept">Accept invitation as Sam</button></div>
+    </section>
+    <p class="disclaimer" data-i18n="disclaimer">This is a local simulation with sample data. No Microsoft login, cloud sync or real invitations are used.</p>
+  </main>
+  <script type="module" src="./showcase.js"></script>
+</body>
+</html>

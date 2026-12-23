@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>lisvela örnek demo</title></head>
+<body><main>
+<header><div class="brand-lockup"><span class="brand-icon" aria-hidden="true"></span><h1>lisvela</h1></div><p class="brand-tagline">Listelerini taşı. Evde paylaş.</p><h2>Örnek demo</h2><p>Örnek veriler ve iki temsili hesap kullanılır. Gerçek Microsoft ve Supabase bağlantısı kurulmaz.</p></header>
+<p id="message" role="status" aria-live="polite"></p>
+<div class="bar"><label>Temsili hesap <select id="user"><option value="first">Birinci kişi</option><option value="second">İkinci kişi</option></select></label>
+<a href="/">Gerçek bağlantı ekranı</a></div>
+<div class="bar"><button id="import-sample">Örnek To Do listesini aktar</button><button id="accept-sample" hidden>Daveti kabul et</button></div>
+<div class="layout"><aside><h2>Listeler</h2><div id="demo-lists"></div></aside>
+<article><h2 id="demo-title">Liste seçin</h2>
+<div id="demo-tools" hidden><button id="make-invite">Davet oluştur</button>
+<p id="demo-link" hidden><a id="open-invite" target="_blank" rel="noopener">İkinci kişi için daveti yeni sekmede aç</a></p>
+<form id="demo-task"><label>Yeni görev <input name="title" maxlength="1000" required></label><button>Ekle</button></form></div>
+<div id="demo-tasks"></div></article></div>
+</main><script type="module" src="/src/demo.ts"></script></body></html>

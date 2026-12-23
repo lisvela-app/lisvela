@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:graph-time
+      - run: npm run test:concurrency
+      - run: npm run verify:db
+      - run: npm run test:ui
+      - run: npm run test:downloads
+      - run: npm run test:showcase
+      - run: npm run test:desktop-auth
+      - run: npm run build
+      - name: check:release (yayın değerleri .env'de yoksa bilgilendirir, engellemez)
+        continue-on-error: true
+        run: npm run check:release

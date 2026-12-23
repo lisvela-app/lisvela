@@ -1,0 +1,5 @@
+# Line endings: normalize to LF in the repo, let Git handle checkout
+* text=auto eol=lf
+
+# PowerShell scripts must stay CRLF or PowerShell 5 may misparse them
+*.ps1 text eol=crlf

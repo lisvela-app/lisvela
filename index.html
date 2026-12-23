@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d7169">
+  <meta name="description" content="Lisvela ile listelerini taşı, görevlerini evde paylaş ve birlikte takip et.">
+  <link rel="icon" type="image/svg+xml" href="/brand/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/brand/icon-192.png">
+  <title>Lisvela · Listelerini birlikte yönet</title>
+</head>
+<body class="site">
+  <header class="site-header wrap">
+    <a class="wordmark" href="/"><img src="/brand/icon.svg" alt="">lisvela</a>
+    <nav aria-label="Ana menü">
+      <a class="site-nav-link" href="#ozellikler">Özellikler</a>
+      <a class="site-nav-link" href="#nasil-calisir">Nasıl çalışır?</a>
+      <a id="open-source-link" class="site-nav-link open-source-link" hidden target="_blank" rel="noopener">Açık kaynak</a>
+      <a class="primary-link" href="#indir">İndir <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> EV İÇİN ORTAK LİSTELER</div>
+        <h1>Listelerin bir arada.<br><em>Herkes haberdar.</em></h1>
+        <p>Microsoft To Do listelerini taşı, alışverişten ev işlerine kadar görevleri ailenle aynı yerde takip et.</p>
+        <div class="hero-actions">
+          <a id="hero-web" class="primary-link large" href="/app.html">Tarayıcıda kullan <span aria-hidden="true">→</span></a>
+          <a id="hero-download" class="secondary-link large" href="#indir">Windows için indir <span aria-hidden="true">↓</span></a>
+          <button id="hero-install" class="secondary-link large" type="button">Ana ekrana ekle <span aria-hidden="true">→</span></button>
+          <a class="text-link" href="#nasil-calisir">Nasıl çalışır? <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="device-note"><span aria-hidden="true">▣</span> <span id="hero-release-note">Windows kurulumu ve mobil ana ekran desteği</span></div>
+      </div>
+      <div class="hero-art" aria-label="Lisvela uygulamasının çalışma alanı ekran görüntüsü">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <img class="hero-screenshot" src="/brand/hero-app.png" alt="Lisvela çalışma alanı: listeler ve görevler" width="1280" height="900">
+        <div class="art-badge"><span>✓</span> Liste güncellendi</div>
+      </div>
+    </section>
+    <section id="ozellikler" class="features">
+      <div class="wrap">
+        <div class="section-heading"><div class="eyebrow">LISVELA ÖZELLİKLERİ</div><h2>Günlük planlar için sade bir alan</h2></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon" aria-hidden="true">↗</div><h3>Listelerini taşı</h3><p>Microsoft To Do listelerini ve adımlarını hesabına aktar.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">⌂</div><h3>Evde paylaş</h3><p>Tek kullanımlık davet bağlantısıyla aile üyelerini listene ekle.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">✓</div><h3>Birlikte takip et</h3><p>Görevleri ve adımları güncelle, değişiklikleri ortak listede gör.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="nasil-calisir" class="how wrap">
+      <div><div class="eyebrow">BAŞLANGIÇ</div><h2>Üç adımda hazır</h2></div>
+      <ol><li>Hesabını oluştur.</li><li>To Do listelerini aktar veya yeni liste aç.</li><li>Davet bağlantısını paylaş.</li></ol>
+      <a class="primary-link" href="#indir">Kurulum seçenekleri ↓</a>
+    </section>
+    <section id="indir" class="download-section">
+      <div class="wrap">
+        <div class="section-heading"><div class="eyebrow">LISVELA KURULUMU</div><h2>Cihazına yükle</h2></div>
+        <div class="download-grid">
+          <article class="download-card">
+            <div class="eyebrow">MASAÜSTÜ</div><h3>Windows</h3>
+            <p id="windows-meta" role="status">Kurulum bilgisi yükleniyor.</p>
+            <p id="windows-signature-note" class="signature-note" hidden>Windows bu kurulumda SmartScreen uyarısı gösterebilir. Uyarıda “Daha fazla bilgi” ve ardından “Yine de çalıştır” seçeneğiyle devam edebilirsin.</p>
+            <a id="windows-download" class="primary-link" hidden download>Windows kurulumunu indir ↓</a>
+            <details id="checksum-details" class="checksum" hidden>
+              <summary><span class="checksum-shield" aria-hidden="true">✓</span> Kurulum dosyasını doğrula <span class="checksum-chevron" aria-hidden="true">⌄</span></summary>
+              <div class="checksum-content">
+                <p>İndirdiğin dosyanın değişmediğini kontrol etmek için SHA-256 değerini karşılaştır.</p>
+                <div class="checksum-label">Beklenen SHA-256</div>
+                <code id="windows-sha" tabindex="0"></code>
+                <button id="copy-sha" type="button" class="checksum-copy">Özeti kopyala</button>
+                <div class="checksum-label">Windows’ta kontrol et</div>
+                <p>PowerShell’i açıp aşağıdaki komutu çalıştır. Dosya başka yerdeyse yolu değiştir.</p>
+                <code id="hash-command">Get-FileHash -LiteralPath "$HOME\Downloads\Lisvela-Setup-win-x64.exe" -Algorithm SHA256</code>
+                <button id="copy-hash-command" type="button" class="checksum-copy">Komutu kopyala</button>
+                <p>Çıktıdaki Hash değeri yukarıdakiyle aynı olmalı. Bu kontrol dijital imza doğrulamasının yerini tutmaz.</p>
+                <p id="checksum-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+          </article>
+          <article class="download-card">
+            <div class="eyebrow">TELEFON VE TABLET</div><h3>Ana ekrana ekle</h3>
+            <p>Lisvela simgesini telefonunun veya tabletinin ana ekranına ekle.</p>
+            <button id="open-install-guide" class="primary-link install-trigger" type="button">Ana ekrana ekle <span aria-hidden="true">→</span></button>
+            <p id="install-status" class="muted-note" role="status" hidden></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="install-guide" aria-labelledby="install-title">
+    <div class="guide-top"><img src="/brand/icon.svg" alt=""><button id="close-install-guide" type="button" aria-label="Kurulum rehberini kapat">×</button></div>
+    <div class="eyebrow">MOBİL KURULUM</div><h2 id="install-title">Ana ekrana ekle</h2>
+    <p class="guide-intro">Cihazını seç, adımları takip et.</p>
+    <div class="guide-tabs" aria-label="Cihaz seçimi"><button type="button" data-device="ios" aria-pressed="false">iPhone / iPad</button><button type="button" data-device="android" aria-pressed="false">Android</button></div>
+    <ol id="guide-steps" class="guide-steps"></ol>
+    <button id="install-now" class="primary-link" type="button" hidden>Şimdi yükle ↓</button>
+    <button id="copy-install-link" class="guide-secondary" type="button">Site bağlantısını kopyala</button>
+    <label id="manual-install-link" hidden>Site bağlantısı <input readonly></label>
+    <p id="guide-status" role="status" class="muted-note"></p>
+  </dialog>
+  <footer class="site-footer">
+    <div class="footer-main wrap">
+      <div class="footer-brand"><a class="wordmark" href="/"><img src="/brand/icon.svg" alt="">lisvela</a><p>Listelerini taşı, evde birlikte takip et.</p></div>
+      <nav aria-label="Alt menü"><div><h2>Lisvela</h2><a href="/#ozellikler">Özellikler</a><a href="/#nasil-calisir">Nasıl çalışır?</a><a href="/#indir">Kurulum seçenekleri</a></div>
+        <div><h2>Bilgi</h2><a href="/privacy.html">Gizlilik</a><a id="footer-contact" hidden>Destek</a></div></nav>
+    </div>
+    <div class="footer-bottom wrap"><span>© <span data-year>2026</span> Lisvela</span><span>Listelerini taşı. Evde paylaş.</span></div>
+  </footer>
+  <script type="module" src="/src/landing.ts"></script>
+</body>
+</html>
