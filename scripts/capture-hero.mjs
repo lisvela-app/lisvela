@@ -1,5 +1,5 @@
-// Hero için gerçek uygulama ekranini sahte Supabase ile çeker.
-// dist'i derlediğinizden sonra çalıştırın: npm.cmd run capture:hero
+// Capture the workspace using a mocked Supabase response.
+// Run with npm run capture:hero.
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,15 +39,15 @@ let lists = [], tasks = [], steps = [], next = 0;
 const id = () => '00000000-0000-4000-8000-' + String(++next).padStart(12, '0');
 const created = (n) => new Date(Date.now() - n * 1000).toISOString();
 
-// Örnek veriler: iki liste, gerçeğe yakın metinler ve tarihler
-lists.push({ id: id(), title: 'Haftalık alışveriş', owner_id: user, created_at: created(5) });
-lists.push({ id: id(), title: 'Ev işleri', owner_id: user, created_at: created(2) });
+// Sample data: two lists with realistic tasks and dates.
+lists.push({ id: id(), title: 'Weekly shopping', owner_id: user, created_at: created(5) });
+lists.push({ id: id(), title: 'Home projects', owner_id: user, created_at: created(2) });
 
 const day = (offset) => {
   const d = new Date(); d.setDate(d.getDate() + offset);
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 };
-// To Do'dan gelen son tarihler saat içermez; uygulamada eklenenler saatli olabilir.
+// To Do due dates may be date-only; app-created dates may include a time.
 const allDay = (offset) => ({ dateTime: day(offset) + 'T00:00:00.0000000', timeZone: 'UTC', allDay: true });
 const at = (offset, time) => new Date(day(offset) + 'T' + time).toISOString();
 
@@ -55,20 +55,20 @@ function seedTask(listId, title, completed, due, position, withSteps, reminderAt
   tasks.push({ id: id(), list_id: listId, title, completed, due_at: due, reminder_at: reminderAt,
     version: 1, created_at: created(3 - position) });
   if (withSteps) {
-    steps.push({ id: id(), task_id: tasks[tasks.length - 1].id, title: 'Alışveriş listesini gözden geçir',
+    steps.push({ id: id(), task_id: tasks[tasks.length - 1].id, title: 'Review the list',
       completed: false, version: 1, position: 0 });
-    steps.push({ id: id(), task_id: tasks[tasks.length - 1].id, title: 'Ekmek ve süt al',
+    steps.push({ id: id(), task_id: tasks[tasks.length - 1].id, title: 'Pick up supplies',
       completed: true, version: 1, position: 1 });
   }
 }
-// Haftalık alışveriş
-seedTask(lists[0].id, 'Süt ve yoğurt', true, allDay(-1), 0, false);
-seedTask(lists[0].id, 'Mevsim sebze', false, allDay(1), 1, true, at(1, '18:30'));
-seedTask(lists[0].id, 'Kahve', false, { dateTime: at(2, '09:00'), timeZone: 'UTC' }, 2, false);
-// Ev işleri
-seedTask(lists[1].id, 'Fırını temizle', false, null, 0, false);
-seedTask(lists[1].id, 'Ekmek fırını için hamur yoğur', false, null, 1, true);
-seedTask(lists[1].id, 'Pasta için ayıklama', true, null, 2, false);
+// Weekly shopping
+seedTask(lists[0].id, 'Milk and yogurt', true, allDay(-1), 0, false);
+seedTask(lists[0].id, 'Seasonal vegetables', false, allDay(1), 1, true, at(1, '18:30'));
+seedTask(lists[0].id, 'Coffee', false, { dateTime: at(2, '09:00'), timeZone: 'UTC' }, 2, false);
+// Home projects
+seedTask(lists[1].id, 'Clean the oven', false, null, 0, false);
+seedTask(lists[1].id, 'Prepare bread dough', false, null, 1, true);
+seedTask(lists[1].id, 'Sort baking supplies', true, null, 2, false);
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 let browser;
@@ -107,13 +107,13 @@ try {
 
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:' + port + '/app.html');
-  await page.getByRole('heading', { name: 'Haftalık alışveriş', exact: true }).waitFor();
-  await page.getByRole('heading', { name: 'Listelerim', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Weekly shopping', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'My lists', exact: true }).waitFor();
   await page.waitForTimeout(300);
-  // Tanıtım görselinde güncel çalışma alanını örnek verilerle göster.
+  // Capture the current workspace with sample data.
   const out = resolve('public/brand/hero-app.png');
   await page.screenshot({ path: out, fullPage: false });
-  console.log('Hikaye ekranı kaydedildi:', out, '(1280x900)');
+  console.log('Workspace screenshot saved:', out, '(1280x900)');
 } finally {
   await browser?.close();
   await server.close();

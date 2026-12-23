@@ -30,10 +30,8 @@ try {
   await owner.getByRole('checkbox', { name: 'Get milk' }).waitFor();
   await owner.waitForFunction(() => [...document.querySelectorAll('label')].some(label =>
     label.textContent === 'Get milk' && label.querySelector('input')?.checked));
-  await owner.getByRole('button', { name: 'Türkçe' }).click();
-  await owner.getByText('Listelerin evde bir arada.').waitFor();
-  await owner.getByRole('button', { name: 'Demoyu sıfırla' }).click();
-  await owner.getByRole('button', { name: 'Örnek listeyi aktar' }).waitFor();
+  await owner.getByRole('button', { name: 'Reset demo' }).click();
+  await owner.getByRole('button', { name: 'Import sample list' }).waitFor();
   assert.equal(await owner.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-  console.log('Tanıtım demosu, paylaşım simülasyonu, dil ve mobil görünüm doğrulandı.');
+  console.log('Showcase, sharing simulation and mobile layout verified.');
 } finally { await browser?.close(); await server?.close(); }

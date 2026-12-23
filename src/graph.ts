@@ -13,7 +13,7 @@ type GraphTask = { id: string; title: string; status: string; dueDateTime?: { da
 type GraphStep = { displayName: string; isChecked: boolean };
 
 async function msal() {
-  if (!clientId) throw new Error('Microsoft uygulama kimliği .env dosyasında eksik.');
+  if (!clientId) throw new Error('The Microsoft application ID is missing from .env.');
   if (!client) {
     const instance = new PublicClientApplication({
       auth: {
@@ -34,7 +34,7 @@ const useRedirect = () => matchMedia('(pointer: coarse)').matches || /Android|iP
 export async function completeMicrosoftRedirect() {
   const app = await msal();
   const result = await app.handleRedirectPromise();
-  if (!result?.account) throw new Error('Microsoft hesabı seçilmedi.');
+  if (!result?.account) throw new Error('No Microsoft account was selected.');
   app.setActiveAccount(result.account);
 }
 
@@ -54,10 +54,10 @@ async function token(): Promise<{ accessToken: string; account: Pick<AccountInfo
       if (useRedirect()) {
         sessionStorage.setItem('lisvela-ms-redirect', 'pending');
         await app.acquireTokenRedirect({ scopes, account });
-        throw new Error('Microsoft girişine yönlendiriliyor.');
+        throw new Error('Redirecting to Microsoft sign-in.');
       }
       const result = await app.acquireTokenPopup({ scopes, account });
-      if (!result.account) throw new Error('Microsoft hesabı seçilmedi.');
+      if (!result.account) throw new Error('No Microsoft account was selected.');
       app.setActiveAccount(result.account);
       return { accessToken: result.accessToken, account: result.account };
     }
@@ -65,10 +65,10 @@ async function token(): Promise<{ accessToken: string; account: Pick<AccountInfo
   if (useRedirect()) {
     sessionStorage.setItem('lisvela-ms-redirect', 'pending');
     await app.loginRedirect({ scopes });
-    throw new Error('Microsoft girişine yönlendiriliyor.');
+    throw new Error('Redirecting to Microsoft sign-in.');
   }
   const result = await app.loginPopup({ scopes });
-  if (!result.account) throw new Error('Microsoft hesabı seçilmedi.');
+  if (!result.account) throw new Error('No Microsoft account was selected.');
   app.setActiveAccount(result.account);
   return { accessToken: result.accessToken, account: result.account };
 }
@@ -78,7 +78,7 @@ async function pages<T>(path: string, accessToken: string): Promise<T[]> {
   const all: T[] = [];
   while (url) {
     const parsed = new URL(url);
-    if (parsed.origin !== 'https://graph.microsoft.com') throw new Error('Geçersiz Graph adresi.');
+    if (parsed.origin !== 'https://graph.microsoft.com') throw new Error('Invalid Graph URL.');
     let response: Response | undefined;
     for (let attempt = 0; attempt < 4; attempt++) {
       response = await fetch(url, { headers: { Authorization: 'Bearer ' + accessToken } });
@@ -88,7 +88,7 @@ async function pages<T>(path: string, accessToken: string): Promise<T[]> {
         await new Promise(resolve => setTimeout(resolve, Math.min(seconds, 30) * 1000));
       }
     }
-    if (!response?.ok) throw new Error('Microsoft Graph isteği başarısız (' + response?.status + ').');
+    if (!response?.ok) throw new Error('Microsoft Graph request failed (' + response?.status + ').');
     const page: Page<T> = await response.json();
     all.push(...page.value);
     url = page['@odata.nextLink'];

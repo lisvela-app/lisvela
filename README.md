@@ -10,13 +10,15 @@
 
 Lisvela is an open-source task workspace for people looking for a home for their Microsoft To Do lists. Import lists, tasks and steps, then invite family members to collaborate.
 
-[Türkçe kurulum ve kullanım rehberi](README.tr.md) · [Architecture](docs/mimari.md) · [Release checklist](docs/yayin-kontrol.md)
+[Setup guide](SETUP.md) · [Architecture](docs/architecture.md) · [Release checklist](docs/release-checklist.md)
 
 **[Try the interactive showcase](https://enard52.github.io/lisvela/)** · No account required
 
 ## Workspace preview
 
-![Lisvela workspace showing a shopping list and tasks, in Turkish](public/brand/hero-app.png)
+![Lisvela workspace showing a shopping list and tasks](public/brand/hero-app.png)
+
+[▶ Watch the captioned demo video](docs/assets/lisvela-demo.webm) · [Try the interactive showcase](https://enard52.github.io/lisvela/)
 
 ## Why Lisvela?
 
@@ -46,7 +48,7 @@ Open [the sample demo](http://localhost:5173/demo.html). Import the sample list,
 
 ## Run your own instance
 
-The real app needs a Supabase project and OAuth configuration. Copy `.env.example` to `.env`, apply the SQL migrations and configure the providers as described in [the Turkish setup guide](README.tr.md). Never commit `.env` or OAuth secrets.
+The real app needs a Supabase project and OAuth configuration. Copy `.env.example` to `.env`, apply the SQL migrations and configure the providers as described in the [setup guide](SETUP.md). Never commit `.env` or OAuth secrets.
 
 ```bash
 npm run verify
@@ -61,10 +63,10 @@ Bug reports, accessibility improvements and import compatibility reports are wel
 
 ## Publish the showcase
 
-In a public fork or repository, set Settings → Pages → Source to GitHub Actions, then run the **Publish interactive showcase** workflow. It publishes only the static sample demo in `showcase/`. The hosted demo has no OAuth, cloud storage or real sharing. See [the free release guide](docs/github-yayin.md).
+In a public fork or repository, set Settings → Pages → Source to GitHub Actions, then run the **Publish interactive showcase** workflow. It publishes only the static sample demo in `showcase/`. The hosted demo has no OAuth, cloud storage or real sharing. See [the free release guide](docs/github-release.md).
 
 ## Project status
 
 The local app and automated checks are available. A public hosted instance and signed Windows installer are not available yet. Microsoft and Google are independent of Lisvela.
 
-See [CHANGELOG.md](CHANGELOG.md) for changes and [HERMES_HANDOFF.md](HERMES_HANDOFF.md) for development status.
+See [CHANGELOG.md](CHANGELOG.md) for changes and [DEVELOPMENT.md](DEVELOPMENT.md) for development status.

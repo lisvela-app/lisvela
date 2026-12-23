@@ -18,7 +18,7 @@ if (process.argv[2] !== 'package') {
     await mkdir('release', { recursive: true });
     for (const name of [installer, installer + '.blockmap']) await copyFile(join(out, name), join('release', name));
     run(['scripts/smoke-desktop.mjs'], { ...process.env, LISVELA_DESKTOP_PATH: join(out, 'win-unpacked', 'Lisvela.exe') });
-    console.log('Kurulum dosyası hazır: release/' + installer);
+    console.log('Installer ready: release/' + installer);
   } finally {
     await rm(out, { recursive: true, force: true });
   }

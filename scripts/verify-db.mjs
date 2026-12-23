@@ -32,10 +32,10 @@ try {
   }
   await asUser(owner);
   const [{ import_list: list }] = await query('select public.import_list($1,$2,$3::jsonb)', [
-    'account:list', 'Aile', JSON.stringify([{ id: 'task1', title: 'Alışveriş', completed: false,
-      due_at: null, reminder_at: '2030-01-02T12:30:00Z', steps: [{ title: 'Ekmek', completed: false }] }]),
+    'account:list', 'Family', JSON.stringify([{ id: 'task1', title: 'Shopping', completed: false,
+      due_at: null, reminder_at: '2030-01-02T12:30:00Z', steps: [{ title: 'Bread', completed: false }] }]),
   ]);
-  const [{ import_list: repeated }] = await query('select public.import_list($1,$2,$3::jsonb)', ['account:list', 'Aile', '[]']);
+  const [{ import_list: repeated }] = await query('select public.import_list($1,$2,$3::jsonb)', ['account:list', 'Family', '[]']);
   assert.equal(repeated, list);
   const [{ id: task, version }] = await query('select id,version from public.tasks where list_id=$1', [list]);
   assert.equal((await query('select reminder_at is not null as present from public.tasks where id=$1', [task]))[0].present, true);
@@ -62,11 +62,11 @@ try {
   await asUser(owner);
   assert.equal((await query('update public.tasks set completed=true where id=$1 and version=$2 returning id', [task, version])).length, 1);
   await asUser(member);
-  assert.equal((await query('update public.tasks set title=$1 where id=$2 and version=$3 returning id', ['Eski düzenleme', task, version])).length, 0);
+  assert.equal((await query('update public.tasks set title=$1 where id=$2 and version=$3 returning id', ['Old edit', task, version])).length, 0);
   const [{ version: currentVersion }] = await query('select version from public.tasks where id=$1', [task]);
-  assert.equal((await query('update public.tasks set title=$1 where id=$2 and version=$3 returning id', ['Yeni düzenleme', task, currentVersion])).length, 1);
+  assert.equal((await query('update public.tasks set title=$1 where id=$2 and version=$3 returning id', ['New edit', task, currentVersion])).length, 1);
   await asUser(owner);
-  assert.equal((await query('select title from public.tasks where id=$1', [task]))[0].title, 'Yeni düzenleme');
+  assert.equal((await query('select title from public.tasks where id=$1', [task]))[0].title, 'New edit');
   await query('select public.rename_list($1,$2)', [list, 'Yeni liste']);
   await assert.rejects(() => query('select public.leave_list($1)', [list]));
   await asUser(member);
@@ -75,7 +75,7 @@ try {
   await asUser(owner);
   await query('select public.delete_list($1)', [list]);
   assert.equal((await query('select id from public.tasks where id=$1', [task])).length, 0);
-  console.log('Yerel PostgreSQL doğrulaması geçti. İçe aktarma, RLS, davet ve sürüm kontrolü doğrulandı.');
+  console.log('Local PostgreSQL checks passed for imports, RLS, invitations and version checks.');
 } finally {
   await db.close();
 }

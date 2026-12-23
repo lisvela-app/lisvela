@@ -17,7 +17,7 @@ export async function browserTestSessions() {
       headless: true,
     });
     const browser = normal.browser();
-    if (!browser) throw new Error('Chrome oturumu açılamadı.');
+    if (!browser) throw new Error('Could not open the Chrome session.');
     privateContext = await browser.newContext();
     const pages = [await normal.newPage(), await privateContext.newPage()];
     for (const page of pages) await page.goto(process.env.RLS_TEST_ORIGIN || 'http://localhost:5173/auth.html');

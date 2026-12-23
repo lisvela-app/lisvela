@@ -10,20 +10,7 @@ const words = {
     invited: 'Invitation ready. Accept it as Sam below.', accepted: 'Sam joined the list.',
     switched: 'Demo account changed.', cleared: 'Demo reset.', shopping: 'Weekly shopping',
     bread: 'Buy bread', milk: 'Get milk', fruit: 'Choose fruit', step: 'Check the pantry',
-    done: 'completed', added: 'Task added.', other: 'Türkçe',
-  },
-  tr: {
-    eyebrow: 'ETKİLEŞİMLİ TANITIM', headline: 'Listelerin evde bir arada.',
-    intro: 'Örnek To Do aktarımını dene ve iki temsili hesap arasında liste paylaş. Her şey bu tarayıcıda kalır.',
-    viewing: 'Görüntüleyen', switch: 'Hesap değiştir', reset: 'Demoyu sıfırla', workspace: 'ÇALIŞMA ALANI',
-    lists: 'Listeler', import: 'Örnek listeyi aktar', selected: 'SEÇİLİ LİSTE', progress: 'İlerleme',
-    invite: 'Temsili üye davet et', newTask: 'Yeni görev', add: 'Ekle', empty: 'Başlamak için örnek listeyi aktar.',
-    accept: 'Sam olarak daveti kabul et', disclaimer: 'Bu, örnek verilerle çalışan yerel bir simülasyondur. Microsoft girişi, bulut eşitlemesi ve gerçek davet kullanılmaz.',
-    noAccess: 'Bu hesapla henüz liste paylaşılmadı.', imported: 'Örnek liste aktarıldı.',
-    invited: 'Davet hazır. Aşağıdan Sam olarak kabul et.', accepted: 'Sam listeye katıldı.',
-    switched: 'Temsili hesap değiştirildi.', cleared: 'Demo sıfırlandı.', shopping: 'Haftalık alışveriş',
-    bread: 'Ekmek al', milk: 'Süt al', fruit: 'Meyve seç', step: 'Dolabı kontrol et',
-    done: 'tamamlandı', added: 'Görev eklendi.', other: 'English',
+    done: 'completed', added: 'Task added.', other: 'Turkish',
   },
 };
 const key = 'lisvela-showcase-v1';
@@ -47,7 +34,6 @@ function render() {
   const state = get();
   document.documentElement.lang = language;
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
-  el('language').textContent = t('other');
   el('identity-name').textContent = account;
   el('avatar').textContent = account[0];
   const access = state.imported && (account === 'Alex' || state.shared);
@@ -96,9 +82,6 @@ function render() {
     el('tasks').append(card);
   }
 }
-el('language').onclick = () => {
-  language = language === 'en' ? 'tr' : 'en'; status(''); render();
-};
 el('switch').onclick = () => {
   account = account === 'Alex' ? 'Sam' : 'Alex'; status('switched'); render();
 };

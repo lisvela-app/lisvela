@@ -1,16 +1,11 @@
-# Contributing to Lisvela
+# Contributing
 
-Thanks for helping improve Lisvela.
+Bug reports, accessibility improvements and import compatibility fixes are welcome.
 
-## Getting started
+## Development
 
-Use Node.js 22.12 or newer, then run `npm ci` and `npm run dev`. Open `http://localhost:5173/demo.html` for the local database demo or `http://localhost:5173/showcase/` for the browser-only showcase.
+Use Node.js 22.12 or newer. Run `npm ci` and `npm run dev`. The database-backed local demo is at `/demo.html`; the browser-only showcase is at `/showcase/`.
 
-## Before opening a pull request
+Before opening a pull request, run `npm run verify` on Windows with Chrome or Edge installed. Add tests for changes to imports, access rules or collaboration. Describe the change and how you tested it.
 
-- Run `npm run verify` on Windows with Chrome or Edge installed.
-- Add tests for changes to imports, access rules and collaboration.
-- Keep real account data, tokens and `.env` files out of issues and commits.
-- Describe what changed and how you tested it.
-
-For security issues, follow [SECURITY.md](SECURITY.md) and avoid public issue reports.
+Keep real account data, tokens and `.env` files out of issues and commits. For vulnerabilities, follow [SECURITY.md](SECURITY.md).

@@ -19,14 +19,14 @@ export function setupInstallGuide() {
   let complete = installed;
   const instructions: Record<Device, { title: string; text: string; symbol: 'phone' | 'share' | 'more' | 'home' }[]> = {
     ios: [
-      { title: 'Safari’de aç', text: 'Bu sayfayı iPhone veya iPad’de Safari ile aç.', symbol: 'phone' },
-      { title: 'Paylaş’a dokun', text: 'Safari araç çubuğundaki Paylaş simgesini seç.', symbol: 'share' },
-      { title: 'Ana Ekrana Ekle’yi seç', text: 'Menüde aşağı kaydır, Ana Ekrana Ekle’ye ve ardından Ekle’ye dokun.', symbol: 'home' },
+      { title: 'Open in Safari', text: 'Open this page in Safari on your iPhone or iPad.', symbol: 'phone' },
+      { title: 'Tap Share', text: 'Select the Share icon in Safari’s toolbar.', symbol: 'share' },
+      { title: 'Select Add to Home Screen', text: 'Scroll down in the menu, tap Add to Home Screen, then tap Add.', symbol: 'home' },
     ],
     android: [
-      { title: 'Chrome’da aç', text: 'Bu sayfayı Android telefon veya tabletinde Chrome ile aç.', symbol: 'phone' },
-      { title: 'Menüyü aç', text: 'Sağ üstteki üç nokta menüsüne dokun.', symbol: 'more' },
-      { title: 'Uygulamayı yükle', text: 'Uygulamayı yükle veya Ana ekrana ekle seçeneğini seçip onayla.', symbol: 'home' },
+      { title: 'Open in Chrome', text: 'Open this page in Chrome on your Android phone or tablet.', symbol: 'phone' },
+      { title: 'Open the menu', text: 'Tap the three-dot menu in the top right.', symbol: 'more' },
+      { title: 'Install app', text: 'Choose Install app or Add to Home Screen and confirm.', symbol: 'home' },
     ],
   };
   function render() {
@@ -41,7 +41,7 @@ export function setupInstallGuide() {
       copy.append(title, text); item.append(mark, copy); steps.append(item);
     });
     install.hidden = !prompt || device !== 'android' || complete;
-    status.textContent = complete ? 'Lisvela bu cihazda yüklü.' : '';
+    status.textContent = complete ? 'Lisvela is installed on this device.' : '';
   }
   const showGuide = () => { render(); guide.showModal(); };
   open.addEventListener('click', showGuide);
@@ -54,7 +54,7 @@ export function setupInstallGuide() {
   window.addEventListener('appinstalled', () => {
     complete = true; prompt = null; render();
     const message = document.querySelector<HTMLElement>('#install-status')!;
-    message.hidden = false; message.textContent = 'Lisvela ana ekrana eklendi.';
+    message.hidden = false; message.textContent = 'Lisvela was added to your home screen.';
   });
   install.addEventListener('click', async () => {
     if (!prompt) return;
@@ -62,18 +62,18 @@ export function setupInstallGuide() {
     try {
       await current.prompt();
       const choice = await current.userChoice;
-      if (choice.outcome !== 'accepted') status.textContent = 'Kurulumu daha sonra tarayıcı menüsünden başlatabilirsin.';
-      else status.textContent = 'Kurulum isteği gönderildi.';
-    } catch { status.textContent = 'Kurulumu tarayıcı menüsünden başlatabilirsin.'; }
+      if (choice.outcome !== 'accepted') status.textContent = 'You can start installation later from the browser menu.';
+      else status.textContent = 'Installation requested.';
+    } catch { status.textContent = 'You can start installation from the browser menu.'; }
     install.hidden = true;
   });
   guide.querySelector('#copy-install-link')!.addEventListener('click', async () => {
     const url = location.origin + '/';
-    try { await navigator.clipboard.writeText(url); status.textContent = 'Site bağlantısı kopyalandı.'; }
+    try { await navigator.clipboard.writeText(url); status.textContent = 'Site link copied.'; }
     catch {
       const label = guide.querySelector<HTMLElement>('#manual-install-link')!;
       const input = label.querySelector('input')!; input.value = url; label.hidden = false; input.focus(); input.select();
-      status.textContent = 'Bağlantıyı seçip kopyalayabilirsin.';
+      status.textContent = 'You can select and copy the link.';
     }
   });
   render();

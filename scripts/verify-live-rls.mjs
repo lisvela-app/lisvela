@@ -5,10 +5,10 @@ import assert from 'node:assert/strict';
 const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key,
   RLS_A_EMAIL, RLS_B_EMAIL, RLS_PASSWORD } = process.env;
 if (![url, key, RLS_A_EMAIL, RLS_B_EMAIL, RLS_PASSWORD].every(Boolean)) {
-  throw new Error('Supabase ve geçici RLS test hesabı ayarları gerekli.');
+  throw new Error('Supabase and temporary RLS test account settings are required.');
 }
 if (![RLS_A_EMAIL, RLS_B_EMAIL].every(e => /^lisvela-rls-[ab]-[a-z0-9-]+@example\.com$/.test(e))) {
-  throw new Error('Yalnızca geçici lisvela-rls test hesapları kullanılabilir.');
+  throw new Error('Only temporary lisvela-rls test accounts are allowed.');
 }
 const browserSessions = process.env.RLS_BROWSER_CONTEXTS === '1'
   ? await (await import('./browser-test-sessions.mjs')).browserTestSessions() : null;
@@ -27,12 +27,12 @@ async function ok(promise) {
 async function denied(promise) {
   const result = await promise;
   assert.ok(result.error || (Array.isArray(result.data) && result.data.length === 0),
-    'Yetkisiz işlem veri döndürdü');
+    'Unauthorized operation returned data');
 }
 async function waitFor(predicate, label, timeout = 12000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) { if (predicate()) return; await sleep(100); }
-  throw new Error(label + ' zaman aşımı');
+  throw new Error(label + ' timed out');
 }
 async function subscribe(client, label, events) {
   const channel = client.channel('rls-test-' + label + '-' + randomBytes(8).toString('hex'));
@@ -42,7 +42,7 @@ async function subscribe(client, label, events) {
       payload => events.push(payload));
   }
   await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(label + ' Realtime bağlantı zaman aşımı')), 20000);
+    const timer = setTimeout(() => reject(new Error(label + ' Realtime connection timed out')), 20000);
     channel.subscribe(status => {
       if (status === 'SUBSCRIBED') { clearTimeout(timer); resolve(); }
       else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
@@ -63,7 +63,7 @@ try {
   const other = await ok(a.rpc('create_list', { p_title: 'RLS test A private' }));
   const [task] = await ok(a.from('tasks').insert({ list_id: list, title: 'RLS test task' }).select('id'));
   const [step] = await ok(a.from('steps').insert({ task_id: task.id, title: 'RLS test step' }).select('id'));
-  console.log('1 PASS — A iki liste, görev ve adım oluşturdu.');
+  console.log('1 PASS — A created two lists, a task and a step.');
 
   async function invisible() {
     assert.deepEqual(await ok(b.from('lists').select('id').in('id', [list, other])), []);
@@ -83,10 +83,10 @@ try {
   await denied(b.from('steps').delete().eq('id', step.id).select('id'));
   await denied(b.from('list_members').update({ user_id: sb.user.id }).eq('list_id', list).select('list_id'));
   await denied(b.from('list_members').delete().eq('list_id', list).select('list_id'));
-  console.log('2 PASS — B liste, görev, adım ve üyeleri okuyamadı; yazma girişimleri engellendi.');
+  console.log('2 PASS — B could not read or write lists, tasks, steps or memberships.');
   await denied(b.from('list_members').insert({ list_id: list, user_id: sb.user.id }).select('list_id'));
   await denied(b.rpc('create_invite', { p_list: list, p_token: randomBytes(32).toString('hex') }));
-  console.log('3 PASS — B, liste kimliğini bilse de kendini ekleyemedi veya davet oluşturamadı.');
+  console.log('3 PASS — B could not self-enroll or create an invitation using the list ID.');
 
   const ea = [], eb = [];
   await subscribe(a, 'a', ea);
@@ -96,8 +96,8 @@ try {
   await update('before invite');
   await waitFor(() => hasUpdate(ea, task.id, 'before invite'), 'A pozitif kontrol');
   await sleep(1800);
-  assert.equal(eb.length, 0, 'Davetsiz B Realtime olayı aldı');
-  console.log('2R PASS — A olayı aldı; davetsiz B 0 Realtime olayı aldı.');
+  assert.equal(eb.length, 0, 'Uninvited B received a Realtime event');
+  console.log('2R PASS — A received an event; uninvited B received none.');
   const token = randomBytes(32).toString('hex');
   await ok(a.rpc('create_invite', { p_list: list, p_token: token }));
   assert.equal(await ok(b.rpc('accept_invite', { p_token: token })), list);
@@ -107,7 +107,7 @@ try {
   assert.equal((await ok(b.from('steps').select('id').eq('id', step.id))).length, 1);
   await update('after invite');
   await waitFor(() => hasUpdate(eb, task.id, 'after invite'), 'B davetli pozitif kontrol');
-  console.log('4 PASS — B yalnızca davetli listeyi gördü ve Realtime güncellemesini aldı.');
+  console.log('4 PASS — B saw only the invited list and received its Realtime update.');
   await denied(b.rpc('remove_member', { p_list: list, p_user: sa.user.id }));
   await ok(a.rpc('remove_member', { p_list: list, p_user: sb.user.id }));
   await invisible();
@@ -117,10 +117,10 @@ try {
   await update('after removal');
   const [temporary] = await ok(a.from('tasks').insert({ list_id: list, title: 'delete control' }).select('id'));
   await ok(a.from('tasks').delete().eq('id', temporary.id).select('id'));
-  await waitFor(() => hasUpdate(ea, task.id, 'after removal'), 'A kaldırma pozitif kontrol');
+  await waitFor(() => hasUpdate(ea, task.id, 'after removal'), 'A removal positive control');
   await sleep(2000);
-  assert.equal(eb.length - afterRemoval, 0, 'Üyelik kaldırıldıktan sonra B olay aldı');
-  console.log('5 PASS — Üyelik kaldırılınca B erişimini ve canlı olayları kaybetti.');
+  assert.equal(eb.length - afterRemoval, 0, 'B received an event after removal');
+  console.log('5 PASS — Removing membership revoked B's access and live events.');
 } finally {
   for (const [client, channel] of channels) await client.removeChannel(channel);
   await Promise.all([a.auth.signOut({ scope: 'local' }), b.auth.signOut({ scope: 'local' })]);

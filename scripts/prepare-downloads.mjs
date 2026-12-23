@@ -8,8 +8,8 @@ export async function prepareDownloads(externalUrl = '') {
   let manifest = release ? { ...release.manifest } : null;
   if (externalUrl) {
     const url = new URL(externalUrl);
-    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Windows indirme adresi HTTPS olmalı.');
-    if (!manifest) throw new Error('Harici indirme için önce Windows kurulumunu oluşturun.');
+    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('The Windows download URL must use HTTPS.');
+    if (!manifest) throw new Error('Build the Windows installer before configuring an external download.');
     manifest.url = url.href;
   } else if (release) await copyFile(release.file, `${dir}/${downloadName}`);
   await writeFile(`${dir}/manifest.json`, JSON.stringify({ windows: manifest }));

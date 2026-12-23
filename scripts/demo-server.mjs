@@ -32,9 +32,9 @@ async function act(db, user, body) {
   await query(db, "select set_config('request.jwt.claim.sub', $1, false)", [users[user]]);
   switch (body.action) {
     case 'import': {
-      const sample = [{ id: 'sample-task', title: 'Haftalık alışveriş', completed: false,
-        due_at: null, steps: [{ title: 'Ekmek', completed: false }, { title: 'Süt', completed: false }] }];
-      await query(db, 'select public.import_list($1,$2,$3::jsonb)', ['sample:list', 'Ev işleri', JSON.stringify(sample)]);
+      const sample = [{ id: 'sample-task', title: 'Weekly shopping', completed: false,
+        due_at: null, steps: [{ title: 'Bread', completed: false }, { title: 'Milk', completed: false }] }];
+      await query(db, 'select public.import_list($1,$2,$3::jsonb)', ['sample:list', 'Home projects', JSON.stringify(sample)]);
       break;
     }
     case 'invite': {
@@ -49,7 +49,7 @@ async function act(db, user, body) {
       const table = body.table === 'steps' ? 'steps' : 'tasks';
       const rows = await query(db, 'update public.' + table +
         ' set completed=$1 where id=$2 and version=$3 returning id', [!!body.completed, body.id, body.version]);
-      if (!rows.length) throw new Error('Kayıt değişti. Yeniden deneyin.');
+      if (!rows.length) throw new Error('The record changed. Please try again.');
       break;
     }
     case 'task':
@@ -58,7 +58,7 @@ async function act(db, user, body) {
     case 'state':
       break;
     default:
-      throw new Error('Bilinmeyen işlem.');
+      throw new Error('Unknown operation.');
   }
   return {
     lists: await query(db, 'select id,title,owner_id from public.lists order by created_at'),

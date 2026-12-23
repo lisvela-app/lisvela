@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "main": "desktop/main.cjs",
-  "description": "Microsoft To Do listelerini taşıyan ve aileyle paylaşan TypeScript web/PWA ve Electron Windows uygulaması.",
+  "description": "An open-source TypeScript workspace for importing Microsoft To Do lists and sharing household tasks on web and Windows.",
   "engines": {
     "node": ">=22.12"
   },
@@ -25,6 +25,7 @@
     "check:release": "node ./scripts/check-release.mjs",
     "verify:live": "node --env-file=.env ./scripts/verify-live-rls.mjs",
     "capture:hero": "node --env-file=.env ./scripts/capture-hero.mjs",
+    "capture:showcase": "node ./scripts/capture-showcase-video.mjs",
     "desktop": "node ./scripts/desktop-build.mjs run",
     "package:windows": "node ./scripts/desktop-build.mjs package"
   },

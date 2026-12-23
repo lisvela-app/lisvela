@@ -1,12 +1,10 @@
-# Güvenlik
+# Security
 
-Güvenlik açığı bulduysanız lütfen herkese açık olarak bildirmeyin. GitHub deposunda özel güvenlik bildirimi etkinse Security → Report a vulnerability yolunu kullanın. Bildirim sorunun açıklamasını ve yeniden üretme adımlarını içermelidir. Depo sahibi yayından sonra özel güvenlik bildirimini etkinleştirmelidir.
+Please report vulnerabilities privately using GitHub Security → Report a vulnerability. Do not include tokens, personal data or private list contents in public issues.
 
-## Bu projede güvenlik
-
-- Gizli anahtarlar ve OAuth istemci sırları hiçbir zaman `VITE_` değişkenlerine, koda veya Git'e konmaz. Yalnızca sunucu tarafı yapılandırmasında tutulur.
-- Kullanıcı belirteçleri (Microsoft Graph erişim belirteçleri dahil) veritabanına yazılmaz.
-- Satır düzeyi güvenlik (RLS) listeye erişimi üyeliğe göre sınırlar. Üyelik yalnızca doğrulanmış, süreli, tek kullanımlık bir davetle eklenir.
-- Davet belirteçleri yalnızca `sha256` özeti olarak saklanır.
-- Görev ve adım değişiklikleri `version` sütunuyla iyimser eşzamanlılık koruması altındadır.
-- Windows köprüsü (`preload.cjs`) bağlam yalıtımı ve sandbox altında yalnızca iki yöntem sunar; ana süreç istek göndereni ve adresi doğrular.
+- OAuth secrets must never be included in `VITE_` variables or committed to Git.
+- Graph access tokens are not stored in task tables.
+- Row-level security restricts list access to members. Membership is added through a validated, expiring, single-use invitation.
+- Invitation tokens are stored as SHA-256 hashes.
+- Version checks protect task and step updates against concurrent changes.
+- The Windows bridge uses context isolation and a sandbox. The main process validates the sender and destination.

@@ -20,7 +20,7 @@ async function request(action: string, details: Record<string, unknown> = {}) {
     'Content-Type': 'application/json', 'x-demo-user': user,
   }, body: JSON.stringify({ action, ...details }) });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error ?? 'İşlem başarısız.');
+  if (!response.ok) throw new Error(result.error ?? 'The operation failed.');
   return result;
 }
 function message(value: string) { el('message').textContent = value; }
@@ -41,7 +41,7 @@ function render(next: State) {
     lists.append(button);
   }
   const current = next.lists.find(list => list.id === selected);
-  el('demo-title').textContent = current?.title ?? 'Liste seçin';
+  el('demo-title').textContent = current?.title ?? 'Select a list';
   el('demo-tools').hidden = !current;
   el('make-invite').hidden = current?.owner_id !== next.userId;
   const box = el('demo-tasks'); box.replaceChildren();
@@ -70,17 +70,17 @@ function changeUser() {
   user = userSelect.value === 'second' ? 'second' : 'first';
   sessionStorage.setItem('demo-user', user); selected = null; state = null; last = '';
   el('demo-link').hidden = true;
-  perform(async () => { await refresh(true); message('Temsili hesap değiştirildi.'); });
+  perform(async () => { await refresh(true); message('Demo account changed.'); });
 }
 userSelect.onchange = changeUser;
 el('import-sample').onclick = () => perform(async () => {
-  await request('import'); await refresh(true); message('Örnek liste aktarıldı.');
+  await request('import'); await refresh(true); message('Sample list imported.');
 });
 el('make-invite').onclick = () => perform(async () => {
   if (!selected) return;
   const { token } = await request('invite', { list: selected });
   el<HTMLAnchorElement>('open-invite').href = location.origin + '/demo.html#invite=' + token;
-  el('demo-link').hidden = false; message('Davet bağlantısını ikinci sekmede açın.');
+  el('demo-link').hidden = false; message('Open the invitation link in a second tab.');
 });
 el('accept-sample').hidden = !invite;
 el('accept-sample').onclick = () => perform(async () => {

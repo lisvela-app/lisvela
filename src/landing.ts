@@ -29,8 +29,8 @@ if (footerContact && supportEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEm
 }
 const download = document.querySelector<HTMLAnchorElement>('#windows-download');
 for (const [buttonId, valueId, success] of [
-  ['copy-sha', 'windows-sha', 'SHA-256 özeti kopyalandı.'],
-  ['copy-hash-command', 'hash-command', 'PowerShell komutu kopyalandı.'],
+  ['copy-sha', 'windows-sha', 'SHA-256 checksum copied.'],
+  ['copy-hash-command', 'hash-command', 'PowerShell command copied.'],
 ]) {
   document.getElementById(buttonId)?.addEventListener('click', async () => {
     const value = document.getElementById(valueId);
@@ -45,7 +45,7 @@ for (const [buttonId, valueId, success] of [
       range.selectNodeContents(value);
       selection?.removeAllRanges();
       selection?.addRange(range);
-      status.textContent = 'Metin seçildi. Ctrl+C ile kopyalayabilirsin.';
+      status.textContent = 'Text selected. Press Ctrl+C to copy.';
     }
   });
 }
@@ -62,9 +62,9 @@ if (download) {
         const url = new URL(windows.url);
         if (url.protocol !== 'https:' || url.username || url.password) throw new Error('unavailable');
       }
-      const size = (windows.bytes / 1024 / 1024).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
-      const signature = windows.signature === 'signed' ? 'Dijital imzalı' : windows.signature === 'unsigned' ? 'Dijital imzasız' : 'İmza durumu doğrulanmadı';
-      meta.textContent = `Sürüm ${windows.version} · Windows x64 · ${size} MB · ${signature}`;
+      const size = (windows.bytes / 1024 / 1024).toLocaleString('en-US', { maximumFractionDigits: 1 });
+      const signature = windows.signature === 'signed' ? 'Digitally signed' : windows.signature === 'unsigned' ? 'Unsigned' : 'Signature status unverified';
+      meta.textContent = `Version ${windows.version} · Windows x64 · ${size} MB · ${signature}`;
       const signatureNote = document.querySelector<HTMLElement>('#windows-signature-note');
       if (signatureNote) signatureNote.hidden = windows.signature !== 'unsigned';
       const note = document.querySelector<HTMLElement>('#hero-release-note');
@@ -75,7 +75,7 @@ if (download) {
       download.hidden = false;
       document.querySelector<HTMLElement>('#windows-sha')!.textContent = windows.sha256;
       document.querySelector<HTMLElement>('#checksum-details')!.hidden = false;
-    } catch { meta.textContent = 'Windows kurulum dosyası henüz yayımlanmadı.'; }
+    } catch { meta.textContent = 'The Windows installer has not been published yet.'; }
   })();
 }
 const controller = document.querySelector('#privacy-controller');
@@ -89,7 +89,7 @@ if (contact && email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
   const link = document.createElement('a');
   link.href = 'mailto:' + email;
   link.textContent = email;
-  contact.replaceChildren('Hesap ve gizlilik talepleri için ', link, ' adresine yazabilirsin.');
+  contact.replaceChildren('For account deletion and other privacy requests, contact ', link, '.');
 }
 if (new URLSearchParams(location.hash.slice(1)).has('invite')) {
   location.replace('/app.html' + location.hash);

@@ -1,7 +1,7 @@
 // Popup redirects remain available to the opening MSAL window.
 if (!sessionStorage.getItem('lisvela-ms-redirect') && !location.hash && !location.search && !window.opener) {
-  document.querySelector<HTMLElement>('#auth-title')!.textContent = 'Bağlantı bekleniyor';
-  document.querySelector<HTMLElement>('#auth-message')!.textContent = 'Microsoft To Do bağlantısını Lisvela içinden başlatabilirsin.';
+  document.querySelector<HTMLElement>('#auth-title')!.textContent = 'Waiting for connection';
+  document.querySelector<HTMLElement>('#auth-message')!.textContent = 'Start the Microsoft To Do connection from Lisvela.';
   document.querySelector<HTMLElement>('#auth-return')!.hidden = false;
 }
 if (sessionStorage.getItem('lisvela-ms-redirect') === 'pending') {
@@ -10,7 +10,7 @@ if (sessionStorage.getItem('lisvela-ms-redirect') === 'pending') {
     location.replace('/app.html');
   }).catch(error => {
     sessionStorage.removeItem('lisvela-ms-redirect');
-    sessionStorage.setItem('lisvela-ms-error', 'Microsoft bağlantısı tamamlanamadı. Lisvela’dan yeniden deneyebilirsin.');
+    sessionStorage.setItem('lisvela-ms-error', 'Microsoft connection failed. Please try again from Lisvela.');
     location.replace('/app.html');
   });
 }

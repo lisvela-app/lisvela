@@ -21,6 +21,7 @@ h1{font-size:clamp(2.3rem,5.8vw,4.3rem);margin:8px 0 12px}
 .avatar{width:40px;height:40px;display:grid;place-items:center;background:#d5eade;color:var(--teal);border-radius:50%;font-weight:750}
 .actions{flex-wrap:wrap}.quiet,.primary{border-radius:10px;padding:9px 13px;min-height:42px}
 .quiet{background:white;color:var(--teal);border:1px solid var(--line)}
+.repo-link{display:inline-flex;align-items:center;text-decoration:none}
 .primary{background:var(--teal);color:white;border:1px solid var(--teal)}
 button:hover{filter:brightness(.96)}
 .workspace-body{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:370px}

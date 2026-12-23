@@ -32,7 +32,7 @@ function startServer() {
         const code = requestUrl.searchParams.get('code');
         res.writeHead(200, { 'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store',
           'Referrer-Policy':'no-referrer' }).end(resultPage(Boolean(code), true));
-        if (code) current.resolve(code); else current.reject(new Error('Giriş tamamlanamadı.'));
+        if (code) current.resolve(code); else current.reject(new Error('Sign-in failed.'));
         return;
       }
       const file = path.resolve(dist, '.' + (pathname === '/' ? '/index.html' : pathname));
@@ -59,7 +59,7 @@ function trustedPage(raw) {
 async function microsoftToken() {
   if (!microsoft) {
     const config = JSON.parse(fs.readFileSync(path.join(dist, 'desktop-config.json'), 'utf8'));
-    if (!config.microsoftClientId) throw new Error('Microsoft uygulama kimliği yapılandırılmamış.');
+    if (!config.microsoftClientId) throw new Error('Microsoft application ID is not configured.');
     microsoft = new PublicClientApplication({ auth: { clientId: config.microsoftClientId,
       authority:'https://login.microsoftonline.com/consumers' } });
   }
@@ -72,10 +72,10 @@ async function microsoftToken() {
   }
   if (!result) result = await microsoft.acquireTokenInteractive(interactiveRequest(async url => {
       const target = new URL(url);
-      if (target.protocol !== 'https:' || target.hostname !== 'login.microsoftonline.com') throw new Error('Geçersiz giriş adresi.');
+      if (target.protocol !== 'https:' || target.hostname !== 'login.microsoftonline.com') throw new Error('Invalid sign-in URL.');
       await shell.openExternal(target.href);
   }));
-  if (!result?.account || !result.accessToken) throw new Error('Microsoft girişi tamamlanamadı.');
+  if (!result?.account || !result.accessToken) throw new Error('Microsoft sign-in failed.');
   return { accessToken:result.accessToken, homeAccountId:result.account.homeAccountId };
 }
 ipcMain.handle('lisvela:microsoft-token', async event => {
@@ -85,16 +85,16 @@ ipcMain.handle('lisvela:microsoft-token', async event => {
   return pending;
 });
 ipcMain.handle('lisvela:oauth', async (event, raw) => {
-  if (!trustedSender(event) || pendingOAuth) throw new Error('Giriş isteği başlatılamadı.');
+  if (!trustedSender(event) || pendingOAuth) throw new Error('Could not start sign-in.');
   const target = new URL(raw), expected = new URL(config().supabaseUrl);
   if (target.protocol !== 'https:' || target.origin !== expected.origin ||
       target.pathname !== '/auth/v1/authorize' ||
       !['google','azure','apple'].includes(target.searchParams.get('provider')) ||
       target.searchParams.get('redirect_to') !== origin + '/oauth-callback') {
-    throw new Error('Geçersiz giriş adresi.');
+    throw new Error('Invalid sign-in URL.');
   }
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => { pendingOAuth = null; reject(new Error('Giriş zaman aşımına uğradı.')); }, 300000);
+    const timer = setTimeout(() => { pendingOAuth = null; reject(new Error('Sign-in timed out.')); }, 300000);
     pendingOAuth = { resolve, reject, timer };
     shell.openExternal(target.href).catch(error => {
       clearTimeout(timer); pendingOAuth = null; reject(error);
@@ -115,7 +115,7 @@ else {
   app.on('second-instance', () => { if (window) { if (window.isMinimized()) window.restore(); window.focus(); } });
   app.whenReady().then(async () => {
     try { await startServer(); createWindow(); }
-    catch (error) { dialog.showErrorBox('Lisvela başlatılamadı', '52741 bağlantı noktasını kontrol et.\n' + error.message); app.quit(); }
+    catch (error) { dialog.showErrorBox('Lisvela could not start', 'Check port 52741.\n' + error.message); app.quit(); }
   });
   app.on('window-all-closed', () => app.quit());
   app.on('will-quit', () => server?.close());
