@@ -23,14 +23,8 @@ if (openSource && repository) {
     }
   } catch { /* An invalid repository address keeps the link hidden. */ }
 }
-const footerContact = document.querySelector<HTMLAnchorElement>('#footer-contact');
 const supportUrl = import.meta.env.VITE_SUPPORT_URL as string | undefined;
 const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL as string | undefined;
-if (footerContact && supportUrl && /^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/?$/.test(supportUrl)) {
-  footerContact.href = supportUrl; footerContact.hidden = false;
-} else if (footerContact && supportEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail)) {
-  footerContact.href = 'mailto:' + supportEmail; footerContact.hidden = false;
-}
 const download = document.querySelector<HTMLAnchorElement>('#windows-download');
 for (const [buttonId, valueId, success] of [
   ['copy-sha', 'windows-sha', 'SHA-256 checksum copied.'],
@@ -88,7 +82,7 @@ if (controller && controllerName?.trim()) {
   controller.textContent = controllerName.trim();
 }
 const contact = document.querySelector('#privacy-contact');
-const email = import.meta.env.VITE_SUPPORT_EMAIL as string | undefined;
+const email = supportEmail;
 if (contact && supportUrl && /^https:\/\/github\.com\/[^/]+\/[^/]+\/issues\/?$/.test(supportUrl)) {
   const link = document.createElement('a');
   link.href = supportUrl;
@@ -106,3 +100,13 @@ if (new URLSearchParams(location.hash.slice(1)).has('invite')) {
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => { void navigator.serviceWorker.register(appPath('sw.js')).catch(() => {}); });
 }
+
+document.querySelector('#copy-support')?.addEventListener('click', async () => {
+  const status = document.querySelector('#support-status');
+  try {
+    await navigator.clipboard.writeText('lisvela@proton.me');
+    if (status) status.textContent = 'Email address copied.';
+  } catch {
+    if (status) status.textContent = 'Please select and copy the email address shown below.';
+  }
+});

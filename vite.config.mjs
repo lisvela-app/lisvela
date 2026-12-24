@@ -13,6 +13,7 @@ export default defineConfig({
         app: fileURLToPath(new URL('./app.html', import.meta.url)),
         auth: fileURLToPath(new URL('./auth.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
+        support: fileURLToPath(new URL('./support.html', import.meta.url)),
       },
     },
   },

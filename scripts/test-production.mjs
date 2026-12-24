@@ -58,6 +58,13 @@ try {
   await page.getByText('OAuth redirect verified.').waitFor();
   assert.equal(oauth.searchParams.get('provider'), 'google');
   assert.equal(oauth.searchParams.get('redirect_to'), new URL('app.html', site).href);
+  await page.goto(site);
+  await page.getByRole('link', { name: 'Support', exact: true }).click();
+  assert.equal(page.url(), new URL('support.html', site).href);
+  await page.getByRole('heading', { name: 'How can we help?' }).waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Email support' }).getAttribute('href'), 'mailto:lisvela@proton.me');
+  await page.getByText('How do I share a list?').click();
+  await page.getByText(/Links can be used once/).waitFor();
   await page.goto(new URL('privacy.html', site).href);
   await page.getByRole('heading', { name: 'Privacy information' }).waitFor();
   await page.getByText('Lisvela project maintainer').waitFor();

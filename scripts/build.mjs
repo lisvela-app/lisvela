@@ -19,7 +19,7 @@ const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
 // GitHub Pages does not apply _headers. Apply the supported CSP directives in HTML too.
 if (base !== '/') {
   const metaPolicy = csp.replace("; frame-ancestors 'self'", '');
-  for (const page of ['index.html', 'app.html', 'auth.html', 'privacy.html']) {
+  for (const page of ['index.html', 'app.html', 'auth.html', 'privacy.html', 'support.html']) {
     const file = 'dist/' + page;
     const html = await readFile(file, 'utf8');
     await writeFile(file, html.replace('<head>', `<head>\n  <meta http-equiv="Content-Security-Policy" content="${metaPolicy}">`));
@@ -30,8 +30,8 @@ await writeFile('dist/_headers', `/*\n  Content-Security-Policy: ${csp}\n  X-Con
 await writeFile('dist/desktop-config.json', JSON.stringify({
   microsoftClientId: env.VITE_MICROSOFT_CLIENT_ID || '', supabaseUrl: env.VITE_SUPABASE_URL || '',
 }));
-const assets = ['/index.html', '/app.html', '/privacy.html', '/manifest.webmanifest', '/brand/icon.svg',
-  '/brand/icon-192.png', '/brand/icon-512.png', '/brand/maskable-512.png', '/brand/hero-app.png',
+const assets = ['/index.html', '/app.html', '/privacy.html', '/support.html', '/manifest.webmanifest', '/brand/icon.svg',
+  '/brand/icon-192.png', '/brand/icon-512.png', '/brand/maskable-512.png', '/brand/hero-app.png', '/brand/install-desktop.svg', '/brand/install-mobile.svg',
   ...(await readdir('dist/assets')).map(name => '/assets/' + name)];
 const scopedAssets = assets.map(asset => base + asset.slice(1));
 const hash = createHash('sha256');
