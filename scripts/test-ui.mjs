@@ -75,6 +75,7 @@ try {
   const page = await context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('http://127.0.0.1:' + port + '/app.html');
+  assert.match(await page.locator('#refresh svg').innerHTML(), /M21 2v6h-6/);
   await page.getByText('Account', { exact: true }).click();
   await page.getByText('test@example.com', { exact: true }).waitFor();
   await page.keyboard.press('Escape');

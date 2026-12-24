@@ -191,7 +191,7 @@
 .app-page .account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .app-page #refresh { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #c5ddd0; border-radius: 13px; background: #f5faf6; color: #17685a; }
 .app-page #refresh:hover { border-color: #79af98; background: #e4f2e9; }
-.app-page #refresh .ui-icon { width: 21px; height: 21px; }
+.app-page #refresh .ui-icon { width: 22px; height: 22px; stroke-width: 2; }
 .app-page #refresh[aria-busy=true] .ui-icon { animation: refresh-spin .8s linear infinite; }
 @keyframes refresh-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .app-page #refresh[aria-busy=true] .ui-icon { animation: none; } }
