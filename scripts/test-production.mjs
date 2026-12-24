@@ -61,8 +61,8 @@ try {
   await page.goto(new URL('privacy.html', site).href);
   await page.getByRole('heading', { name: 'Privacy information' }).waitFor();
   await page.getByText('Lisvela project maintainer').waitFor();
-  assert.equal(await page.getByRole('link', { name: 'GitHub Issues' }).getAttribute('href'),
-    'https://github.com/lisvela-app/lisvela/issues');
+  assert.equal(await page.getByRole('link', { name: 'lisvela@proton.me' }).getAttribute('href'),
+    'mailto:lisvela@proton.me');
   assert.deepEqual(errors, []);
   console.log('Production landing, mobile layout, PWA scope, OAuth redirect and privacy verified.');
 } finally {

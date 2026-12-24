@@ -31,7 +31,7 @@ jobs:
         env:
           LISVELA_BASE_PATH: /${{ github.event.repository.name }}/product/
           VITE_PUBLIC_SITE_URL: ${{ steps.identity.outputs.site }}product/
-          VITE_SUPPORT_URL: ${{ github.server_url }}/${{ github.repository }}/issues
+          VITE_SUPPORT_EMAIL: lisvela@proton.me
           VITE_DATA_CONTROLLER: Lisvela project maintainer
           VITE_GITHUB_URL: ${{ github.server_url }}/${{ github.repository }}
           VITE_AUTH_PROVIDERS: google,azure
