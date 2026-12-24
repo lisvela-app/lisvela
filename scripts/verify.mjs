@@ -8,6 +8,7 @@ const steps = [
   ['Import concurrency tests', ['--experimental-strip-types', '--test', 'scripts/test-concurrency.mjs']],
   ['Local database verification', ['scripts/verify-db.mjs']],
   ['UI tests', ['scripts/test-ui.mjs']],
+  ['Account avatar tests', ['scripts/test-avatar.mjs']],
   ['Download page tests', ['scripts/test-downloads.mjs']],
   ['Showcase tests', ['scripts/test-showcase.mjs']],
   ['Windows authentication tests', ['--test', 'scripts/test-desktop-auth.cjs']],

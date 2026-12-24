@@ -1,3 +1,4 @@
+import { createAccountAvatar } from './account-avatar';
 import { createClient, type RealtimeChannel, type Session } from '@supabase/supabase-js';
 import { readToDo } from './graph';
 import { dueView, type GraphDateTime } from './graph-time';
@@ -177,6 +178,7 @@ function editTask(task: Task): Promise<Partial<Task> | null> {
     dialog.showModal(); field('title').focus();
   });
 }
+const accountAvatar = createAccountAvatar(document.querySelector<HTMLElement>('.account-avatar')!);
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const notice = (message: string, error = false) => {
   el('notice').textContent = message;
@@ -471,12 +473,12 @@ if (!url || !key) {
   async function setSession(next: Session | null) {
     const previousId = session?.user.id;
     session = next;
+    accountAvatar.update(next);
     el('login').hidden = !!next;
     el('workspace').hidden = !next;
     document.querySelector<HTMLElement>('.account-bar')!.hidden = !next;
     if (next) {
       el('identity').textContent = next.user.email ?? next.user.id;
-      document.querySelector<HTMLElement>('.account-avatar')!.textContent = (next.user.email ?? 'L').slice(0, 1).toLocaleUpperCase('en-US');
       el('invite-pending').hidden = !pendingInvite;
       updateNotificationButton();
     }
@@ -523,7 +525,7 @@ if (!url || !key) {
       const { data, error } = await db.auth.signInWithOAuth({
         provider, options: {
           redirectTo: desktop ? location.origin + '/oauth-callback' : appUrl('app.html') + (loginTest ? '?login_test=1' : ''),
-          scopes: provider === 'azure' ? 'email' : undefined,
+          scopes: provider === 'azure' ? 'email User.Read' : undefined,
           skipBrowserRedirect: desktop,
         },
       });
@@ -541,7 +543,11 @@ if (!url || !key) {
       accountMenu.open = false;
       const { error } = await db.auth.signOut({ scope: 'local' }); if (error) throw error; notice('Signed out.');
   });
-  el('refresh').onclick = () => run(load);
+  el<HTMLButtonElement>('refresh').onclick = () => run(async () => {
+    const button = el<HTMLButtonElement>('refresh');
+    button.disabled = true; button.setAttribute('aria-busy', 'true');
+    try { await load(); } finally { button.disabled = false; button.removeAttribute('aria-busy'); }
+  });
   el('rename-list').onclick = () => run(async () => {
     const id = selected, list = lists.find(item => item.id === id);
     if (!id || !list) return;

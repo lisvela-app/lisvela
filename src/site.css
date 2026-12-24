@@ -213,3 +213,46 @@ a, .primary-link, button { transition: color .18s ease, background-color .18s ea
 
 .platform-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
 .platform-tags span { padding: 5px 11px; border: 1px solid #cbded2; border-radius: 999px; background: #f0f7f1; color: #386657; font-size: .8rem; font-weight: 600; }
+
+/* Device setup rows */
+.download-section .section-heading > p { margin: 6px 0 0; color: var(--muted); }
+.download-grid { grid-template-columns: 1fr; gap: 14px; }
+.download-card { display: grid; grid-template-columns: minmax(150px, 23%) minmax(0, 1fr); overflow: hidden; border-radius: 20px; box-shadow: 0 5px 18px #2144380a; }
+.device-art { height: auto; min-height: 175px; align-self: stretch; }
+.device-art::before { opacity: .13; }
+.device-art img { width: min(100%, 250px); height: auto; max-height: 175px; }
+.download-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(175px, 215px); align-items: center; gap: 18px; padding: clamp(18px, 2.5vw, 32px); min-width: 0; }
+.download-info { min-width: 0; }
+.download-body h3 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); margin: 3px 0 5px; }
+.download-info > p { margin: 0; font-size: .94rem; }
+.download-body .signature-note { border: 0; background: none; padding: 0; margin: 5px 0 0; color: #79541d; font-size: .82rem; }
+.download-actions { display: flex; flex-direction: column; align-items: stretch; gap: 7px; min-width: 0; }
+.download-body .primary-link { margin: 0; justify-content: center; text-align: center; font-size: .9rem; padding: 11px 13px; min-height: 44px; }
+.download-actions .checksum { width: 100%; margin: 0; border: 0; background: transparent; border-radius: 10px; }
+.download-actions .checksum summary { padding: 7px 2px; font-size: .82rem; }
+.download-actions .checksum-shield { width: 20px; height: 20px; border-radius: 6px; }
+.download-actions .checksum-content { padding: 0 0 5px; }
+.download-card:has(.checksum[open]) .download-body { grid-template-columns: minmax(0, 1fr); }
+.download-card:has(.checksum[open]) .download-actions { max-width: none; align-items: flex-start; }
+.download-card:has(.checksum[open]) .checksum { background: #f4f8f3; padding: 8px 12px; border: 1px solid var(--line); }
+.download-card:has(.checksum[open]) .checksum-content { padding: 0 2px 8px; }
+.download-info .platform-tags { margin: 8px 0 0; gap: 5px; }
+.platform-tags span { padding: 3px 9px; font-size: .74rem; }
+@media (max-width: 850px) {
+  .download-card { grid-template-columns: minmax(130px, 24%) minmax(0, 1fr); }
+  .download-body { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .download-actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .download-actions .checksum { width: auto; }
+  .download-card:has(.checksum[open]) .checksum { width: 100%; }
+}
+@media (max-width: 520px) {
+  .download-card { grid-template-columns: 1fr; }
+  .device-art { min-height: 115px; height: 115px; }
+  .device-art img { width: auto; height: 110px; }
+  .download-body { padding: 18px; }
+  .download-actions .primary-link { flex: 1 1 auto; }
+}
+
+.download-section .section-heading h2 { margin-bottom: 5px; }
+.download-section .section-heading > p { margin: 0 0 20px; }
+.download-actions .primary-link { white-space: nowrap; }

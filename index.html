@@ -57,14 +57,18 @@
     </section>
     <section id="indir" class="download-section">
       <div class="wrap">
-        <div class="section-heading"><div class="eyebrow">INSTALL LISVELA</div><h2>Install on your device</h2></div>
+        <div class="section-heading"><div class="eyebrow">INSTALL LISVELA</div><h2>Install on your device</h2><p>Choose the setup that fits your device.</p></div>
         <div class="download-grid">
           <article class="download-card">
             <div class="device-art desktop-art" aria-hidden="true"><img src="./brand/install-desktop.svg" alt=""></div>
-            <div class="download-body"><div class="eyebrow">DESKTOP</div><h3>Windows</h3>
-            <p id="windows-meta" role="status">Loading installer information.</p>
-            <p id="windows-signature-note" class="signature-note" hidden>Windows may show a SmartScreen warning for this installer. Verify the file and review the publisher information before deciding whether to continue.</p>
-            <a id="windows-download" class="primary-link" hidden download>Download Windows installer ↓</a>
+            <div class="download-body">
+              <div class="download-info">
+                <div class="eyebrow">DESKTOP</div><h3>Windows</h3>
+                <p id="windows-meta" role="status">Loading installer information.</p>
+                <p id="windows-signature-note" class="signature-note" hidden>Unsigned preview. Windows may show a SmartScreen warning.</p>
+              </div>
+              <div class="download-actions">
+                <a id="windows-download" class="primary-link" aria-label="Download Windows installer" hidden download>Download installer <span aria-hidden="true">↓</span></a>
             <details id="checksum-details" class="checksum" hidden>
               <summary><span class="checksum-shield" aria-hidden="true">✓</span> Verify the installer <span class="checksum-chevron" aria-hidden="true">⌄</span></summary>
               <div class="checksum-content">
@@ -80,15 +84,21 @@
                 <p id="checksum-status" role="status" aria-live="polite"></p>
               </div>
             </details>
+              </div>
             </div>
           </article>
           <article class="download-card">
             <div class="device-art mobile-art" aria-hidden="true"><img src="./brand/install-mobile.svg" alt=""></div>
-            <div class="download-body"><div class="eyebrow">PHONE AND TABLET</div><h3>Add to home screen</h3>
-            <p>Add the Lisvela icon to your phone or tablet home screen.</p>
-            <div class="platform-tags" aria-label="Supported devices"><span>iPhone / iPad</span><span>Android</span></div>
-            <button id="open-install-guide" class="primary-link install-trigger" type="button">Add to home screen <span aria-hidden="true">→</span></button>
-            <p id="install-status" class="muted-note" role="status" hidden></p>
+            <div class="download-body">
+              <div class="download-info">
+                <div class="eyebrow">PHONE AND TABLET</div><h3>Home screen</h3>
+                <p>Add Lisvela from your browser for quick access.</p>
+                <div class="platform-tags" aria-label="Supported devices"><span>iPhone / iPad</span><span>Android</span></div>
+              </div>
+              <div class="download-actions">
+                <button id="open-install-guide" class="primary-link install-trigger" type="button">Add to home screen <span aria-hidden="true">→</span></button>
+                <p id="install-status" class="muted-note" role="status" hidden></p>
+              </div>
             </div>
           </article>
         </div>

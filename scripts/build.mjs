@@ -15,7 +15,7 @@ try {
 const realtimeOrigin = supabaseOrigin.replace(/^https:/, 'wss:');
 const connect = ["'self'", supabaseOrigin, realtimeOrigin, 'https://graph.microsoft.com',
   'https://login.microsoftonline.com', 'https://login.live.com', 'https://*.msauth.net', 'https://*.msftauth.net'].filter(Boolean).join(' ');
-const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src ${connect}; frame-src 'self' https://login.microsoftonline.com https://login.live.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'`;
+const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://googleusercontent.com https://*.googleusercontent.com; connect-src ${connect}; frame-src 'self' https://login.microsoftonline.com https://login.live.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'`;
 // GitHub Pages does not apply _headers. Apply the supported CSP directives in HTML too.
 if (base !== '/') {
   const metaPolicy = csp.replace("; frame-ancestors 'self'", '');
